@@ -1117,7 +1117,7 @@ func activate_midas(duration: float = 15.0) -> void:
 
 func activate_aceleron(duration: float = 7.0) -> void:
 	aceleron_buff_timer = max(aceleron_buff_timer, duration)
-	_update_hitbox_size()
+	_update_hitbox_size.call_deferred() # se recoge en pleno choque: hay que esperar al final del cuadro
 	_update_buff_glitter()
 	if sprite:
 		sprite.modulate = Color(0.3, 1.8, 2.5, 1.0)
@@ -1757,7 +1757,7 @@ func _add_streak_kill() -> void:
 	var reward: int = KillStreak.get_reward(streak)
 	if reward > 0:
 		add_gold(reward)
-		apply_screen_shake(6.0, 0.3)
+		apply_screen_shake(2.5, 0.16)
 	streak_changed.emit(streak)
 
 func _break_streak() -> void:

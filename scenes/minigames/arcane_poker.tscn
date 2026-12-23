@@ -8,20 +8,6 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(0.06, 0.05, 0.09, 0.96)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pot"]
-bg_color = Color(0.18, 0.12, 0.06, 0.9)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 0.85, 0.25, 0.95)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(1, 0.85, 0.2, 0.25)
-shadow_size = 10
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_gold"]
 bg_color = Color(0.72, 0.52, 0.16, 1)
 border_width_left = 2
@@ -103,9 +89,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
-offset_top = 16.0
+offset_top = 8.0
 offset_right = -20.0
-offset_bottom = -16.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 6
@@ -123,22 +109,14 @@ theme_override_font_sizes/font_size = 28
 text = "🔮 POKER ARCANO"
 vertical_alignment = 1
 
-[node name="RoundLabel" type="Label" parent="MainLayout/Header"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.88, 0.95, 1)
-theme_override_font_sizes/font_size = 20
-text = "MANO ÚNICA"
-horizontal_alignment = 2
-vertical_alignment = 1
-
 [node name="BtnRules" type="Button" parent="MainLayout/Header"]
-custom_minimum_size = Vector2(100, 38)
+custom_minimum_size = Vector2(230, 48)
 layout_mode = 2
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 0.95, 0.45, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_gold")
-text = "❓ Reglas"
+text = "¿Cómo se juega?"
 
 [node name="BotSection" type="VBoxContainer" parent="MainLayout"]
 layout_mode = 2
@@ -150,24 +128,10 @@ layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="BotName" type="Label" parent="MainLayout/BotSection/BotInfo"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.5, 0.95, 1)
-theme_override_font_sizes/font_size = 18
-text = "🧙 Rival"
-
-[node name="BotChipsLabel" type="Label" parent="MainLayout/BotSection/BotInfo"]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
-theme_override_font_sizes/font_size = 18
-text = "1"
-
 [node name="BotHandLabel" type="RichTextLabel" parent="MainLayout/BotSection/BotInfo"]
-custom_minimum_size = Vector2(220, 26)
+custom_minimum_size = Vector2(520, 28)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/normal_font_size = 21
 bbcode_enabled = true
 text = "[right][color=#788898]❓ OCULTA[/color][/right]"
 fit_content = true
@@ -183,45 +147,12 @@ layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="PotPanel" type="PanelContainer" parent="MainLayout/CenterSection"]
-custom_minimum_size = Vector2(190, 40)
+[node name="StatusLabel" type="Label" parent="MainLayout/CenterSection"]
+custom_minimum_size = Vector2(570, 58)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_pot")
-
-[node name="PotHBox" type="HBoxContainer" parent="MainLayout/CenterSection/PotPanel"]
-layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 10
-
-[node name="PotTitle" type="Label" parent="MainLayout/CenterSection/PotPanel/PotHBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.45, 0.9)
-theme_override_font_sizes/font_size = 17
-text = "POZO"
-vertical_alignment = 1
-
-[node name="PotIcon" type="TextureRect" parent="MainLayout/CenterSection/PotPanel/PotHBox"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("2_coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="PotLabel" type="Label" parent="MainLayout/CenterSection/PotPanel/PotHBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.95, 0.5, 1)
-theme_override_font_sizes/font_size = 22
-text = "10"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="StatusLabel" type="Label" parent="MainLayout/CenterSection"]
-custom_minimum_size = Vector2(0, 34)
-layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 22
 text = "Elige hasta 2 cartas para cambiar o quédate"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -238,112 +169,21 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="PlayerInfo" type="HBoxContainer" parent="MainLayout/PlayerSection"]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="PlayerName" type="Label" parent="MainLayout/PlayerSection/PlayerInfo"]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.95, 0.55, 1)
-theme_override_font_sizes/font_size = 20
-text = "🗡️ Tú"
-
-[node name="PlayerChipsLabel" type="Label" parent="MainLayout/PlayerSection/PlayerInfo"]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
-theme_override_font_sizes/font_size = 18
-text = "1"
-
 [node name="PlayerHandLabel" type="RichTextLabel" parent="MainLayout/PlayerSection/PlayerInfo"]
-custom_minimum_size = Vector2(220, 30)
+custom_minimum_size = Vector2(520, 30)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "[color=#81c784]👥 PAREJA[/color]"
 fit_content = true
 
-[node name="BalanceBox" type="HBoxContainer" parent="MainLayout/PlayerSection/PlayerInfo"]
-layout_mode = 2
-theme_override_constants/separation = 6
-alignment = 1
-
-[node name="CoinIcon" type="TextureRect" parent="MainLayout/PlayerSection/PlayerInfo/BalanceBox"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("2_coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="PlayerGoldLabel" type="Label" parent="MainLayout/PlayerSection/PlayerInfo/BalanceBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.93, 1, 1)
-theme_override_font_sizes/font_size = 20
-text = "0"
-vertical_alignment = 1
-
-[node name="BetSeparator" type="Label" parent="MainLayout/PlayerSection/PlayerInfo"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.55, 0.65, 0.8)
-theme_override_font_sizes/font_size = 18
-text = "|"
-vertical_alignment = 1
-
-[node name="BetBox" type="HBoxContainer" parent="MainLayout/PlayerSection/PlayerInfo"]
-layout_mode = 2
-theme_override_constants/separation = 6
-alignment = 1
-
-[node name="BetTitle" type="Label" parent="MainLayout/PlayerSection/PlayerInfo/BetBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
-theme_override_font_sizes/font_size = 18
-text = "Apuesta:"
-vertical_alignment = 1
-
-[node name="BetCoinIcon" type="TextureRect" parent="MainLayout/PlayerSection/PlayerInfo/BetBox"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("2_coin")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="GoldBetLabel" type="Label" parent="MainLayout/PlayerSection/PlayerInfo/BetBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.95, 0.5, 1)
-theme_override_font_sizes/font_size = 20
-text = "5"
-vertical_alignment = 1
-
-[node name="BtnRaiseBet" type="Button" parent="MainLayout/PlayerSection/PlayerInfo"]
-custom_minimum_size = Vector2(135, 38)
-layout_mode = 2
-focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.95, 0.45, 1)
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_gold")
-text = "Subir"
-icon = ExtResource("2_coin")
-expand_icon = true
-icon_alignment = 2
-
-[node name="HandHintLabel" type="Label" parent="MainLayout/PlayerSection"]
-visible = false
-custom_minimum_size = Vector2(0, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.55, 0.95, 0.9, 1)
-theme_override_font_sizes/font_size = 17
-text = ""
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="ActionSection" type="HBoxContainer" parent="MainLayout"]
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
@@ -354,16 +194,16 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="BtnDiscard" type="Button" parent="MainLayout/ActionSection/DiscardControls"]
-custom_minimum_size = Vector2(200, 46)
+custom_minimum_size = Vector2(270, 60)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_gold")
 text = "Cambiar"
 
 [node name="BtnKeepAll" type="Button" parent="MainLayout/ActionSection/DiscardControls"]
-custom_minimum_size = Vector2(200, 46)
+custom_minimum_size = Vector2(270, 60)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_blue")
 text = "Quedarse"
 
@@ -374,26 +214,18 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="BtnContinueBet" type="Button" parent="MainLayout/ActionSection/BettingControls"]
-custom_minimum_size = Vector2(200, 46)
+custom_minimum_size = Vector2(270, 60)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_gold")
 text = "Igualar"
 
 [node name="BtnFold" type="Button" parent="MainLayout/ActionSection/BettingControls"]
-custom_minimum_size = Vector2(200, 46)
+custom_minimum_size = Vector2(270, 60)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_red")
 text = "Retirarse"
-
-[node name="BtnNextRound" type="Button" parent="MainLayout/ActionSection"]
-visible = false
-custom_minimum_size = Vector2(320, 56)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_gold")
-text = "Continuar"
 
 [node name="BtnExit" type="Button" parent="MainLayout/ActionSection"]
 visible = false
@@ -402,83 +234,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_gold")
 text = "Continuar"
-
-[node name="RulesModal" type="Panel" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -340.0
-offset_right = 300.0
-offset_bottom = 340.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_rules")
-
-[node name="RulesMargin" type="MarginContainer" parent="RulesModal"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 24
-
-[node name="RulesVBox" type="VBoxContainer" parent="RulesModal/RulesMargin"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="RulesTitle" type="Label" parent="RulesModal/RulesMargin/RulesVBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
-theme_override_font_sizes/font_size = 26
-text = "📜 REGLAS DEL POKER ARCANO"
-horizontal_alignment = 1
-
-[node name="RulesDesc" type="Label" parent="RulesModal/RulesMargin/RulesVBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.88, 0.95, 1)
-theme_override_font_sizes/font_size = 17
-text = "Se juega con 3 cartas de 4 palos arcanos (valores 1 al 10).
-El objetivo es vencer la mano del rival.
-
-Jerarquía de Manos (de mejor a peor):"
-autowrap_mode = 2
-
-[node name="RankList" type="RichTextLabel" parent="RulesModal/RulesMargin/RulesVBox"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/normal_font_size = 18
-bbcode_enabled = true
-text = "👑 [color=#ffd700][b]1. TRÍO[/b][/color]
-3 cartas del mismo número (ej: 7-7-7).
-¡La jugada más poderosa!
-
-⚔️ [color=#64b5f6][b]2. ESCALERA[/b][/color]
-3 cartas consecutivas (ej: 4-5-6 o 8-9-10).
-
-👥 [color=#81c784][b]3. PAREJA[/b][/color]
-2 cartas del mismo número (ej: 9-9-3).
-
-🃏 [color=#e0e0e0][b]4. CARTA ALTA[/b][/color]
-Sin combinaciones. Gana la carta de mayor valor."
-fit_content = true
-
-[node name="BtnCloseRules" type="Button" parent="RulesModal/RulesMargin/RulesVBox"]
-custom_minimum_size = Vector2(0, 52)
-layout_mode = 2
-focus_mode = 0
-theme_override_colors/font_color = Color(1, 0.95, 0.45, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_gold")
-text = "Entendido, ¡Volver a Jugar!"
 
 [node name="ResultOverlay" type="Control" parent="."]
 visible = false
@@ -497,7 +252,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0.65)
+color = Color(0.01, 0.01, 0.04, 0.86)
 
 [node name="CenterContainer" type="CenterContainer" parent="ResultOverlay"]
 layout_mode = 1

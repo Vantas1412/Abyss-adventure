@@ -38,7 +38,7 @@ func _ready() -> void:
 		hp_bar.max_value = max_health
 		hp_bar.value = current_health
 		VFXGlow.setup_enemy_hp_bar(hp_bar)
-	if sprite:
+	if sprite and not is_miniboss: # el minijefe ya trae su tamaño de set_miniboss()
 		_base_scale = Vector2(abs(sprite.scale.x), abs(sprite.scale.y))
 	_reset_shoot_timer()
 	if is_miniboss:

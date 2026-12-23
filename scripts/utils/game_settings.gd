@@ -41,6 +41,7 @@ func _save_settings() -> void:
 	
 	# 2. Guardar en ConfigFile local
 	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_FILE_PATH) # conserva el resto de los datos guardados
 	cfg.set_value("graphics", "performance_mode", _performance_mode)
 	cfg.save(SETTINGS_FILE_PATH)
 
@@ -53,3 +54,14 @@ func _load_settings() -> void:
 	if cfg.load(SETTINGS_FILE_PATH) == OK:
 		cfg.set_value("graphics", "performance_mode", false)
 		cfg.save(SETTINGS_FILE_PATH)
+
+## Ayudas que solo salen la primera vez (por ejemplo, el tutorial del póker)
+func was_seen(id: String) -> bool:
+	var cfg := ConfigFile.new()
+	return cfg.load(SETTINGS_FILE_PATH) == OK and bool(cfg.get_value("seen", id, false))
+
+func mark_seen(id: String) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_FILE_PATH)
+	cfg.set_value("seen", id, true)
+	cfg.save(SETTINGS_FILE_PATH)

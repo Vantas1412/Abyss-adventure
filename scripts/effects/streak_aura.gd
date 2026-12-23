@@ -52,8 +52,8 @@ func set_streak(kills: int) -> void:
 		ramp.colors = PackedColorArray([Color(_color.lightened(0.5), 0.85), Color(_color, 0.8), Color(_color.darkened(0.4), 0.0)])
 		_flames.color_ramp = ramp
 		_flames.amount = (8 if GameSettings.is_performance_mode() else 16 + 7 * tier)
-		_flames.scale_amount_min = 0.26 + 0.05 * float(tier)
-		_flames.scale_amount_max = 0.45 + 0.09 * float(tier)
+		_flames.scale_amount_min = 0.2 + 0.03 * float(tier)
+		_flames.scale_amount_max = 0.34 + 0.05 * float(tier)
 	if up:
 		_wave = 0.0
 	set_process(true)
@@ -69,10 +69,9 @@ func _draw() -> void:
 	if _tier > 0:
 		var pulse: float = 0.5 + 0.5 * sin(_time * 6.0)
 		draw_set_transform(Vector2(0, 32), 0.0, Vector2(1.0, 0.42))
-		draw_circle(Vector2.ZERO, 34.0 + 3.0 * float(_tier) + pulse * 3.0, Color(_color, 0.16 + 0.05 * pulse))
-		draw_arc(Vector2.ZERO, 34.0 + 3.0 * float(_tier) + pulse * 3.0, 0.0, TAU, 32, Color(_color, 0.55), 2.5)
+		draw_circle(Vector2.ZERO, 30.0 + 1.5 * float(_tier) + pulse * 3.0, Color(_color, 0.16 + 0.05 * pulse))
+		draw_arc(Vector2.ZERO, 30.0 + 1.5 * float(_tier) + pulse * 3.0, 0.0, TAU, 32, Color(_color, 0.55), 2.5)
 		draw_set_transform(Vector2.ZERO)
 	if _wave < 1.0:
-		var r: float = lerpf(30.0, 330.0, ease(_wave, 0.35))
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 56, Color(_color, 1.0 - _wave), 14.0 * (1.0 - _wave) + 1.0)
-		draw_arc(Vector2.ZERO, r * 0.8, 0.0, TAU, 48, Color(_color.lightened(0.5), 0.7 * (1.0 - _wave)), 5.0)
+		var r: float = lerpf(26.0, 95.0, ease(_wave, 0.35))
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 56, Color(_color, 1.0 - _wave), 6.0 * (1.0 - _wave) + 0.5)

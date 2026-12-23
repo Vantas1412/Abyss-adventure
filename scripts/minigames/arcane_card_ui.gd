@@ -10,6 +10,7 @@ var card_data: Dictionary = {}
 var is_face_up: bool = true
 var is_selected: bool = false
 var is_interactive: bool = false
+var _suggest_tag: Label = null
 
 @onready var front_panel: PanelContainer = $FrontPanel
 @onready var back_panel: PanelContainer = $BackPanel
@@ -55,6 +56,27 @@ func set_selected(selected: bool) -> void:
 	is_selected = selected
 	_update_selection_state()
 
+## Etiqueta discreta en las cartas que conviene cambiar
+func set_suggested(suggested: bool) -> void:
+	if suggested and not _suggest_tag:
+		_suggest_tag = Label.new()
+		_suggest_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_suggest_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_suggest_tag.add_theme_font_size_override("font_size", 18)
+		_suggest_tag.add_theme_color_override("font_color", Color(0.16, 0.10, 0.0))
+		var sb := UIStyle.box(Color(1.0, 0.84, 0.3), Color(1.0, 0.95, 0.7), 8, 2)
+		sb.set_content_margin_all(3.0)
+		_suggest_tag.add_theme_stylebox_override("normal", sb)
+		add_child(_suggest_tag)
+		_suggest_tag.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+		_suggest_tag.offset_left = 58.0
+		_suggest_tag.offset_right = -8.0
+		_suggest_tag.offset_top = 10.0
+	if _suggest_tag:
+		_suggest_tag.text = tr("Cambia esta")
+		_suggest_tag.set_meta("on", suggested)
+		_suggest_tag.visible = suggested and not is_selected
+
 func toggle_selected() -> void:
 	set_selected(not is_selected)
 
@@ -63,9 +85,11 @@ func _update_selection_state() -> void:
 		selection_border.visible = is_selected
 	if discard_tag:
 		discard_tag.visible = is_selected
+	if _suggest_tag:
+		_suggest_tag.visible = _suggest_tag.get_meta("on", false) and not is_selected
 		
 	# Pequeña elevación visual al seleccionarse
-	var target_y = -30.0 if is_selected else 0.0
+	var target_y = -12.0 if is_selected else 0.0
 	var tw := create_tween()
 	tw.tween_property(self, "position:y", target_y, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
