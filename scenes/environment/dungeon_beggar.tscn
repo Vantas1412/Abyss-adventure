@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cbeggar01"]
+
+[ext_resource type="Script" path="res://scripts/environment/dungeon_beggar.gd" id="1_beggar"]
+[ext_resource type="Texture2D" path="res://sprites/characters/ad_npc.png" id="2_ad_npc"]
+[ext_resource type="Texture2D" path="res://sprites/particles/shadow.svg" id="3_shadow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trigger"]
+radius = 60.0
+
+[node name="DungeonBeggar" type="Area2D"]
+collision_layer = 0
+collision_mask = 33
+script = ExtResource("1_beggar")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.7)
+position = Vector2(-4, 56)
+scale = Vector2(0.5, 0.36)
+texture = ExtResource("3_shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_ad_npc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = -160.0
+offset_top = -122.0
+offset_right = 160.0
+offset_bottom = -77.0
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogBubble" type="Label" parent="."]
+visible = false
+offset_left = -110.0
+offset_top = -85.0
+offset_right = 110.0
+offset_bottom = -55.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "💬 \"¿Tienes un momento...?\""
+horizontal_alignment = 1
+vertical_alignment = 1

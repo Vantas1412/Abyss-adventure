@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c22a3k5ac8nea"]
+
+[ext_resource type="Script" path="res://scripts/enemies/explosive_enemy.gd" id="1_explosive"]
+[ext_resource type="Texture2D" path="res://sprites/characters/explosivo.png" id="2_explosivo"]
+[ext_resource type="Texture2D" path="res://sprites/particles/rango exp.png" id="3_rango"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.12, 0.12, 0.15, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(1.0, 0.45, 0.1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="ExplosiveEnemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_explosive")
+
+[node name="AuraSprite" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+z_as_relative = false
+texture = ExtResource("3_rango")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(-0.375, 0.375)
+texture = ExtResource("2_explosivo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="HPBar" type="ProgressBar" parent="."]
+offset_left = -30.0
+offset_top = -48.0
+offset_right = 30.0
+offset_bottom = -40.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+max_value = 30.0
+value = 30.0
+show_percentage = false

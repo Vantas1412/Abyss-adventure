@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 203.8 90.9">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Degradado_sin_nombre_6174);
+      }
+    </style>
+    <radialGradient id="Degradado_sin_nombre_6174" data-name="Degradado sin nombre 6174" cx="101.9" cy="58.13" fx="101.9" fy="58.13" r="101.9" gradientTransform="translate(0 19.52) scale(1 .45)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity=".9"/>
+      <stop offset=".58" stop-color="#000" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="Capa_2-2" data-name="Capa 2">
+    <ellipse class="cls-1" cx="101.9" cy="45.45" rx="101.9" ry="45.45"/>
+  </g>
+</svg>

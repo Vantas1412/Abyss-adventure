@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d2nfm0qwhd8w8"]
+
+[ext_resource type="Script" uid="uid://kyyyqqjxgipl" path="res://scripts/main/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://b5n0mwk3sqwjb" path="res://scripts/environment/floor_grid.gd" id="2_floor"]
+[ext_resource type="PackedScene" uid="uid://bvyqkdf8w0rle" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://c6j27k610m56p" path="res://scenes/ui/hud.tscn" id="4_hud"]
+
+[node name="Main" type="Node2D" unique_id=1587081303]
+script = ExtResource("1_main")
+
+[node name="FloorGrid" type="Node2D" parent="." unique_id=61899695]
+script = ExtResource("2_floor")
+
+[node name="Player" parent="." unique_id=2093229239 instance=ExtResource("3_player")]
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1233219401]
+process_callback = 1
+position_smoothing_enabled = false
+
+[node name="HUD" parent="." unique_id=1711232438 instance=ExtResource("4_hud")]

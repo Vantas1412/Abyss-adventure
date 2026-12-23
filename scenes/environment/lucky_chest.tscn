@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dd82kj10g544h"]
+
+[ext_resource type="Script" path="res://scripts/environment/lucky_chest.gd" id="1_chest"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_chest"]
+radius = 42.0
+
+[node name="LuckyChest" type="Area2D"]
+collision_layer = 0
+collision_mask = 33
+script = ExtResource("1_chest")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_chest")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -120.0
+offset_top = -45.0
+offset_right = 120.0
+offset_bottom = -22.0
+text = "[ Cofre de la Suerte ]"
+horizontal_alignment = 1
+vertical_alignment = 1

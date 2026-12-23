@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dy08guc5oyefd"
+path="res://.godot/imported/Laser Groove.mp3-eae05aaed190cdcc22a37a25197b093f.mp3str"
+
+[deps]
+
+source_file="res://audio/music/Laser Groove.mp3"
+dest_files=["res://.godot/imported/Laser Groove.mp3-eae05aaed190cdcc22a37a25197b093f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

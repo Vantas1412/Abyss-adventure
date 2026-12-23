@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cb5c03n40qj1d"]
+
+[ext_resource type="Script" path="res://scripts/environment/pillar.gd" id="1_pillar"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pillar"]
+radius = 36.0
+
+[node name="Pillar" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 3
+script = ExtResource("1_pillar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pillar")

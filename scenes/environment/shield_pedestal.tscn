@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d0lgb6836e3rg"]
+
+[ext_resource type="Script" path="res://scripts/environment/shield_pedestal.gd" id="1_pedestal"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trigger"]
+radius = 48.0
+
+[node name="ShieldPedestal" type="Area2D"]
+collision_layer = 0
+collision_mask = 33
+script = ExtResource("1_pedestal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="IconLabel" type="Label" parent="."]
+offset_left = -30.0
+offset_top = -50.0
+offset_right = 30.0
+offset_bottom = 10.0
+pivot_offset = Vector2(30, 30)
+theme_override_font_sizes/font_size = 48
+text = "🛡️"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+offset_left = -140.0
+offset_top = -105.0
+offset_right = 140.0
+offset_bottom = -55.0
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.15, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Escudo"
+horizontal_alignment = 1
+vertical_alignment = 1

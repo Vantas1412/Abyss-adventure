@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://crestroom01"]
+
+[ext_resource type="Script" path="res://scripts/levels/rest_room.gd" id="1_rest"]
+[ext_resource type="Script" path="res://scripts/environment/floor_grid.gd" id="2_floor"]
+[ext_resource type="PackedScene" uid="uid://cdoorexit01" path="res://scenes/environment/door_exit.tscn" id="3_door"]
+[ext_resource type="PackedScene" uid="uid://cshoppedestal01" path="res://scenes/environment/shop_pedestal.tscn" id="4_shop_ped"]
+[ext_resource type="PackedScene" uid="uid://cbeggar01" path="res://scenes/environment/dungeon_beggar.tscn" id="5_beggar"]
+[ext_resource type="PackedScene" uid="uid://cpokertable01" path="res://scenes/environment/poker_table.tscn" id="6_poker_tab"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horiz"]
+size = Vector2(800, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vert"]
+size = Vector2(60, 1000)
+
+[node name="RestRoom" type="Node2D"]
+script = ExtResource("1_rest")
+
+[node name="FloorGrid" type="Node2D" parent="."]
+script = ExtResource("2_floor")
+arena_size = Vector2(680, 880)
+is_rest_room = true
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 3
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -470)
+shape = SubResource("RectangleShape2D_horiz")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 470)
+shape = SubResource("RectangleShape2D_horiz")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-370, 0)
+shape = SubResource("RectangleShape2D_vert")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(370, 0)
+shape = SubResource("RectangleShape2D_vert")
+
+[node name="ExitDoor" parent="." instance=ExtResource("3_door")]
+position = Vector2(0, -410)
+
+[node name="TitleLabel" type="Label" parent="."]
+offset_left = -220.0
+offset_top = -320.0
+offset_right = 220.0
+offset_bottom = -270.0
+theme_override_colors/font_color = Color(0.65, 0.88, 0.82, 0.9)
+theme_override_colors/font_outline_color = Color(0.06, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "ZONA DE DESCANSO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShopPedestal" parent="." instance=ExtResource("4_shop_ped")]
+position = Vector2(-190, -80)
+
+[node name="PokerTable" parent="." instance=ExtResource("6_poker_tab")]
+position = Vector2(0, -80)
+
+[node name="DungeonBeggar" parent="." instance=ExtResource("5_beggar")]
+position = Vector2(190, -80)

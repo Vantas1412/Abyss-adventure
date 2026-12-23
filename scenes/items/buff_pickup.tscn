@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbuffpickup01"]
+
+[ext_resource type="Script" path="res://scripts/items/buff_pickup.gd" id="1_buff"]
+[ext_resource type="Texture2D" path="res://sprites/ui/drop_vida.png" id="2_drop"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_buff"]
+radius = 26.0
+
+[node name="BuffPickup" type="Area2D"]
+z_index = 10
+z_as_relative = false
+collision_layer = 16
+collision_mask = 33
+script = ExtResource("1_buff")
+
+[node name="IconSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.74074, 0.74074)
+texture = ExtResource("2_drop")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_buff")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = -70.0
+offset_top = -42.0
+offset_right = 70.0
+offset_bottom = -18.0
+theme_override_font_sizes/font_size = 13
+text = "VIDA ❤️"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/particles/part_smoke.png" id="1_worb3"]
+[ext_resource type="Script" path="res://scripts/effects/smoke_burst.gd" id="2_hk6tl"]
+
+[sub_resource type="Curve" id="Curve_f7bnl"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 1.15), 0.0, 0.0, 0, 0, Vector2(1, 0.85), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_ajs4x"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 0.85, 1, 1, 1, 0.65, 1, 1, 1, 0)
+
+[node name="SmokeBurst" type="CPUParticles2D" unique_id=378048528]
+emitting = false
+texture = ExtResource("1_worb3")
+lifetime = 0.85
+one_shot = true
+explosiveness = 0.92
+spread = 180.0
+gravity = Vector2(0, -18)
+initial_velocity_min = 40.0
+initial_velocity_max = 85.0
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+damping_min = 28.0
+damping_max = 55.0
+scale_amount_min = 0.35
+scale_amount_max = 0.75
+scale_amount_curve = SubResource("Curve_f7bnl")
+color_ramp = SubResource("Gradient_ajs4x")
+script = ExtResource("2_hk6tl")

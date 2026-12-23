@@ -1,0 +1,2366 @@
+[gd_scene format=3 uid="uid://c6j27k610m56p"]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="2_joystick"]
+[ext_resource type="Script" path="res://scripts/ui/modular_stat_bar.gd" id="3_statbar"]
+[ext_resource type="Texture2D" path="res://sprites/ui/Coin.png" id="4_coin"]
+[ext_resource type="Texture2D" path="res://sprites/ui/ficha.png" id="5_ficha"]
+[ext_resource type="Shader" path="res://shaders/time_vignette.gdshader" id="6_vignette"]
+[ext_resource type="PackedScene" uid="uid://bwardrobepanel01" path="res://scenes/ui/wardrobe_panel.tscn" id="8_wardrobe_panel"]
+[ext_resource type="Texture2D" path="res://sprites/ui/ticket.png" id="9_ticket"]
+[ext_resource type="FontFile" uid="uid://bcgtsljmp8cpm" path="res://fonts/BubblegumSans-Regular.ttf" id="11_bubblegum"]
+[ext_resource type="Texture2D" uid="uid://clomgmxryo4ay" path="res://sprites/ui/ficha_negra.png" id="20_ficha_negra"]
+[ext_resource type="Script" path="res://scripts/ui/bazaar_sunburst.gd" id="22_sunburst"]
+[ext_resource type="Texture2D" path="res://sprites/ui/packs/pack_diario.png" id="30_pack_diario"]
+[ext_resource type="Texture2D" path="res://sprites/ui/packs/pack_basico.png" id="31_pack_basico"]
+[ext_resource type="Texture2D" path="res://sprites/ui/packs/pack_grande.png" id="32_pack_grande"]
+[ext_resource type="Texture2D" path="res://sprites/ui/packs/pack_fortuna.png" id="33_pack_fortuna"]
+[ext_resource type="Texture2D" path="res://sprites/ui/corazon_roto.png" id="34_heart_broken"]
+[ext_resource type="Texture2D" path="res://sprites/ui/icon_enemy.png" id="35_icon_enemy"]
+[ext_resource type="Texture2D" path="res://sprites/ui/icon_miniboss.png" id="36_icon_miniboss"]
+[ext_resource type="Texture2D" path="res://sprites/ui/icono_inicio.png" id="37_icon_home"]
+[ext_resource type="Texture2D" path="res://sprites/ui/icono_revivir.png" id="38_icon_revive"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_time_vignette"]
+shader = ExtResource("6_vignette")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mini_banner"]
+bg_color = Color(0.08, 0.1, 0.16, 0.65)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.25, 0.85)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gold_indicator"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.24, 0.11, 0.03, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.74, 0.16, 0.95)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip_indicator"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.16, 0.08, 0.26, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.45, 0.98, 0.95)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ticket_indicator"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.06, 0.12, 0.26, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.65, 1, 0.95)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_black_chip_indicator"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08, 0.08, 0.12, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.65, 0.88, 0.95)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_revive_offer"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.12, 0.1, 0.16, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.75, 0.25, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rerun_normal"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.12, 0.16, 0.25, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.25, 0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rerun_hover"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.16, 0.22, 0.35, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92, 0.45, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rerun_pressed"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.11, 0.18, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.68, 0.18, 0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rerun_disabled"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.09, 0.13, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.33, 0.4, 0.5)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bazaar_daily_card"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.06, 0.14, 0.12, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3, 0.85, 0.6, 0.95)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bazaar_basic_card"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.06, 0.1, 0.19, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.62, 1, 0.95)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bazaar_complete_card"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.18, 0.13, 0.05, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.82, 0.25, 0.95)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bazaar_fortune_card"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.15, 0.08, 0.22, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.85, 0.45, 1, 0.95)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bazaar"]
+
+[sub_resource type="Gradient" id="Gradient_gameover"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.9, 0.1, 0.2, 0.3, 0.55, 0.03, 0.12, 0.14, 0.45, 0, 0.08, 0.42)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gameover"]
+gradient = SubResource("Gradient_gameover")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.3)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gameover_card"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.09, 0.08, 0.14, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.42, 0.36, 0.52, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+
+[node name="HUD" type="CanvasLayer"]
+layer = 20
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="VignetteLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TimeVignetteOverlay" type="ColorRect" parent="VignetteLayer"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_time_vignette")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="VirtualJoystick" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_joystick")
+
+[node name="TopBar" type="MarginContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 110
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxInfo" type="VBoxContainer" parent="Control/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="LifeBar" type="Control" parent="Control/TopBar/VBoxInfo"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("3_statbar")
+
+[node name="ShieldBar" type="Control" parent="Control/TopBar/VBoxInfo"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("3_statbar")
+bar_type = 1
+
+[node name="EnemyTrackerRow" type="HBoxContainer" parent="Control/TopBar/VBoxInfo"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="ActiveContainer" type="HBoxContainer" parent="Control/TopBar/VBoxInfo/EnemyTrackerRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="QueueContainer" type="HBoxContainer" parent="Control/TopBar/VBoxInfo/EnemyTrackerRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="HBoxLabels" type="HBoxContainer" parent="Control/TopBar/VBoxInfo"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="RoomLabel" type="Label" parent="Control/TopBar/VBoxInfo/HBoxLabels"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 28
+text = "Nivel 0"
+
+[node name="DeathFXContainer" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PauseButton" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -98.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 98.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_filter = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="AudioControls" type="HBoxContainer" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -68.0
+offset_right = 246.0
+offset_bottom = -18.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="BtnToggleSfx" type="Button" parent="Control/AudioControls"]
+custom_minimum_size = Vector2(104, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 18
+expand_icon = true
+text = "  SFX"
+
+[node name="BtnToggleMusic" type="Button" parent="Control/AudioControls"]
+custom_minimum_size = Vector2(104, 48)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 18
+expand_icon = true
+text = "  Música"
+
+[node name="GoldIndicator" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -78.0
+offset_right = 126.0
+offset_bottom = -26.0
+grow_horizontal = 1
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gold_indicator")
+
+[node name="HBox" type="HBoxContainer" parent="Control/GoldIndicator"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="GoldCountLabel" type="Label" parent="Control/GoldIndicator/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.09, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "0"
+vertical_alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="Control/GoldIndicator/HBox"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ChipIndicator" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 138.0
+offset_top = -78.0
+offset_right = 244.0
+offset_bottom = -26.0
+grow_horizontal = 1
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_chip_indicator")
+
+[node name="HBox" type="HBoxContainer" parent="Control/ChipIndicator"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ChipCountLabel" type="Label" parent="Control/ChipIndicator/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.8, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.14, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "0"
+vertical_alignment = 1
+
+[node name="ChipIcon" type="TextureRect" parent="Control/ChipIndicator/HBox"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_ficha")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TicketIndicator" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 256.0
+offset_top = -78.0
+offset_right = 362.0
+offset_bottom = -26.0
+grow_horizontal = 1
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ticket_indicator")
+
+[node name="HBox" type="HBoxContainer" parent="Control/TicketIndicator"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TicketCountLabel" type="Label" parent="Control/TicketIndicator/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.94, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.08, 0.16, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "0"
+vertical_alignment = 1
+
+[node name="TicketIcon" type="TextureRect" parent="Control/TicketIndicator/HBox"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_ticket")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlackChipIndicator" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 374.0
+offset_top = -78.0
+offset_right = 480.0
+offset_bottom = -26.0
+grow_horizontal = 1
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_black_chip_indicator")
+
+[node name="HBox" type="HBoxContainer" parent="Control/BlackChipIndicator"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="BlackChipCountLabel" type="Label" parent="Control/BlackChipIndicator/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.96, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IconAnchor" type="Control" parent="Control/BlackChipIndicator/HBox"]
+custom_minimum_size = Vector2(30, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="BlackChipIcon" type="TextureRect" parent="Control/BlackChipIndicator/HBox/IconAnchor"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -27.0
+offset_right = 8.0
+offset_bottom = 27.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("20_ficha_negra")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BannerLabel" type="Label" parent="Control"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -65.0
+offset_right = 300.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(300, 65)
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 52
+text = "HABITACIÓN 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HazardLabel" type="Label" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -220.0
+offset_right = 350.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(350, 40)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.65, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 28
+text = "peligro ambiental: alerta de volcán"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="TopMiniRewardBanner" type="PanelContainer" parent="Control"]
+visible = false
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 80.0
+offset_right = 100.0
+offset_bottom = 230.0
+grow_horizontal = 2
+pivot_offset = Vector2(100, 75)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mini_banner")
+
+[node name="Margin" type="MarginContainer" parent="Control/TopMiniRewardBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Control/TopMiniRewardBanner/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="IconContainer" type="CenterContainer" parent="Control/TopMiniRewardBanner/Margin/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CoinIcon" type="TextureRect" parent="Control/TopMiniRewardBanner/Margin/VBox/IconContainer"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconLabel" type="Label" parent="Control/TopMiniRewardBanner/Margin/VBox/IconContainer"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "+Vida"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextLabel" type="Label" parent="Control/TopMiniRewardBanner/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 36
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BonusLabel" type="Label" parent="Control/TopMiniRewardBanner/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "x2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="Control"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.05, 0.09, 1)
+
+[node name="RoulettePanel" type="ColorRect" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.88)
+
+[node name="VBox" type="VBoxContainer" parent="Control/RoulettePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -225.0
+offset_right = 300.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Control/RoulettePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "¡HABITACIÓN DESPEJADA!"
+horizontal_alignment = 1
+
+[node name="SlotCard" type="PanelContainer" parent="Control/RoulettePanel/VBox"]
+custom_minimum_size = Vector2(160, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxInside" type="VBoxContainer" parent="Control/RoulettePanel/VBox/SlotCard"]
+layout_mode = 2
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="Control/RoulettePanel/VBox/SlotCard/VBoxInside"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconLabel" type="Label" parent="Control/RoulettePanel/VBox/SlotCard/VBoxInside"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Vida"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="Control/RoulettePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Sorteando recompensa..."
+horizontal_alignment = 1
+
+[node name="RouletteButtons" type="VBoxContainer" parent="Control/RoulettePanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Control/RoulettePanel/VBox/RouletteButtons"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ShopButton" type="Button" parent="Control/RoulettePanel/VBox/RouletteButtons/TopRow"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 20
+text = "Tienda"
+
+[node name="DoubleRewardButton" type="Button" parent="Control/RoulettePanel/VBox/RouletteButtons/TopRow"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+text = "2x Ver Anuncio"
+
+[node name="CollectRewardButton" type="Button" parent="Control/RoulettePanel/VBox/RouletteButtons"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 22
+text = "Continuar >"
+
+[node name="CardSelectionPanel" type="ColorRect" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.95)
+
+[node name="VBox" type="VBoxContainer" parent="Control/CardSelectionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Title" type="Label" parent="Control/CardSelectionPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+text = "¡3 NIVELES COMPLETADOS!"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Control/CardSelectionPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "Elige una carta comodín para continuar"
+horizontal_alignment = 1
+
+[node name="CardsScroll" type="ScrollContainer" parent="Control/CardSelectionPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Control/CardSelectionPanel/VBox/CardsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CardsContainer" type="GridContainer" parent="Control/CardSelectionPanel/VBox/CardsScroll/CenterContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 34
+theme_override_constants/v_separation = 22
+columns = 3
+
+[node name="ShopPanel" type="ColorRect" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.96)
+
+[node name="VBox" type="VBoxContainer" parent="Control/ShopPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 16.0
+offset_right = -30.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderHBox" type="HBoxContainer" parent="Control/ShopPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="Title" type="Label" parent="Control/ShopPanel/VBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 42
+text = "TIENDA"
+
+[node name="RerunButton" type="Button" parent="Control/ShopPanel/VBox/HeaderHBox"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 0.95, 0.55, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.85, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.58, 0.64, 0.75)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_rerun_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rerun_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rerun_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_rerun_disabled")
+text = "Rerun (Gratis)"
+
+[node name="GoldContainer" type="HBoxContainer" parent="Control/ShopPanel/VBox/HeaderHBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="Control/ShopPanel/VBox/HeaderHBox/GoldContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoldLabel" type="Label" parent="Control/ShopPanel/VBox/HeaderHBox/GoldContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "0"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Control/ShopPanel/VBox/HeaderHBox"]
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 16
+text = "Cerrar"
+
+[node name="ShopCardsScroll" type="ScrollContainer" parent="Control/ShopPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Control/ShopPanel/VBox/ShopCardsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ShopContentVBox" type="VBoxContainer" parent="Control/ShopPanel/VBox/ShopCardsScroll/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ShopCardsContainer" type="GridContainer" parent="Control/ShopPanel/VBox/ShopCardsScroll/CenterContainer/ShopContentVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 18
+columns = 3
+
+[node name="BazaarPanel" type="ColorRect" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.07, 0.96)
+
+[node name="VBox" type="VBoxContainer" parent="Control/BazaarPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 16.0
+offset_right = -30.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderHBox" type="HBoxContainer" parent="Control/BazaarPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="Title" type="Label" parent="Control/BazaarPanel/VBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+text = "BAZAR"
+
+[node name="GoldContainer" type="HBoxContainer" parent="Control/BazaarPanel/VBox/HeaderHBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="Control/BazaarPanel/VBox/HeaderHBox/GoldContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoldLabel" type="Label" parent="Control/BazaarPanel/VBox/HeaderHBox/GoldContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "0"
+vertical_alignment = 1
+
+[node name="ChipsContainer" type="HBoxContainer" parent="Control/BazaarPanel/VBox/HeaderHBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="FichaIcon" type="TextureRect" parent="Control/BazaarPanel/VBox/HeaderHBox/ChipsContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_ficha")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ChipsLabel" type="Label" parent="Control/BazaarPanel/VBox/HeaderHBox/ChipsContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "0"
+vertical_alignment = 1
+
+[node name="BlackChipsContainer" type="HBoxContainer" parent="Control/BazaarPanel/VBox/HeaderHBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="BlackFichaIcon" type="TextureRect" parent="Control/BazaarPanel/VBox/HeaderHBox/BlackChipsContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("20_ficha_negra")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlackChipsLabel" type="Label" parent="Control/BazaarPanel/VBox/HeaderHBox/BlackChipsContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.85, 0.96, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "0"
+vertical_alignment = 1
+
+[node name="TicketsContainer" type="HBoxContainer" parent="Control/BazaarPanel/VBox/HeaderHBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TicketIcon" type="TextureRect" parent="Control/BazaarPanel/VBox/HeaderHBox/TicketsContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("9_ticket")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TicketsLabel" type="Label" parent="Control/BazaarPanel/VBox/HeaderHBox/TicketsContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "0"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Control/BazaarPanel/VBox/HeaderHBox"]
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 16
+text = "Cerrar"
+
+[node name="MainContent" type="Control" parent="Control/BazaarPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CatalogView" type="Control" parent="Control/BazaarPanel/VBox/MainContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CatalogVBox" type="VBoxContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PacksHBox" type="HBoxContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="DailyPackCard" type="PanelContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bazaar_daily_card")
+
+[node name="VBox" type="VBoxContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/DailyPackCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PackTitle" type="Label" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/DailyPackCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 1, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
+text = "Diario"
+horizontal_alignment = 1
+
+[node name="PackIcon" type="TextureRect" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/DailyPackCard/VBox"]
+custom_minimum_size = Vector2(200, 220)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("30_pack_diario")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="PackDesc" type="Label" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/DailyPackCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "5 premios"
+horizontal_alignment = 1
+
+[node name="BuyDailyPackBtn" type="Button" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/DailyPackCard/VBox"]
+custom_minimum_size = Vector2(220, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_constants/icon_max_width = 40
+text = "GRATIS"
+
+[node name="BasicPackCard" type="PanelContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bazaar_basic_card")
+
+[node name="VBox" type="VBoxContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/BasicPackCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PackTitle" type="Label" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/BasicPackCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
+text = "Básico"
+horizontal_alignment = 1
+
+[node name="PackIcon" type="TextureRect" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/BasicPackCard/VBox"]
+custom_minimum_size = Vector2(200, 220)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("31_pack_basico")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="PackDesc" type="Label" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/BasicPackCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "3 premios"
+horizontal_alignment = 1
+
+[node name="BuyBasicPackBtn" type="Button" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/BasicPackCard/VBox"]
+custom_minimum_size = Vector2(220, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_constants/icon_max_width = 40
+icon = ExtResource("5_ficha")
+expand_icon = true
+text = "25"
+
+[node name="CompletePackCard" type="PanelContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bazaar_complete_card")
+
+[node name="VBox" type="VBoxContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/CompletePackCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PackTitle" type="Label" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/CompletePackCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
+text = "Grande"
+horizontal_alignment = 1
+
+[node name="PackIcon" type="TextureRect" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/CompletePackCard/VBox"]
+custom_minimum_size = Vector2(200, 220)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("32_pack_grande")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="PackDesc" type="Label" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/CompletePackCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "6 premios"
+horizontal_alignment = 1
+
+[node name="BuyCompletePackBtn" type="Button" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/CompletePackCard/VBox"]
+custom_minimum_size = Vector2(220, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_constants/icon_max_width = 40
+icon = ExtResource("5_ficha")
+expand_icon = true
+text = "50"
+
+[node name="FortunePackCard" type="PanelContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bazaar_fortune_card")
+
+[node name="VBox" type="VBoxContainer" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/FortunePackCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PackTitle" type="Label" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/FortunePackCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.72, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.08, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
+text = "Fortuna"
+horizontal_alignment = 1
+
+[node name="PackIcon" type="TextureRect" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/FortunePackCard/VBox"]
+custom_minimum_size = Vector2(200, 220)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("33_pack_fortuna")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="PackDesc" type="Label" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/FortunePackCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "8 premios"
+horizontal_alignment = 1
+
+[node name="BuyFortunePackBtn" type="Button" parent="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/FortunePackCard/VBox"]
+custom_minimum_size = Vector2(220, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_constants/icon_max_width = 40
+icon = ExtResource("20_ficha_negra")
+expand_icon = true
+text = "10"
+
+[node name="OpeningView" type="Control" parent="Control/BazaarPanel/VBox/MainContent"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BazaarSunburst" type="Control" parent="Control/BazaarPanel/VBox/MainContent/OpeningView"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("22_sunburst")
+
+[node name="GridCenter" type="CenterContainer" parent="Control/BazaarPanel/VBox/MainContent/OpeningView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CasillasGrid" type="GridContainer" parent="Control/BazaarPanel/VBox/MainContent/OpeningView/GridCenter"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 5
+
+[node name="GodotPlaceholder" type="TextureRect" parent="Control/BazaarPanel/VBox/MainContent/OpeningView"]
+visible = false
+custom_minimum_size = Vector2(200, 220)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -147.0
+offset_right = 100.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 110)
+texture = ExtResource("33_pack_fortuna")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SummaryBar" type="PanelContainer" parent="Control/BazaarPanel/VBox/MainContent/OpeningView"]
+visible = false
+custom_minimum_size = Vector2(300, 84)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -92.0
+offset_right = 150.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bazaar")
+
+[node name="HBox" type="HBoxContainer" parent="Control/BazaarPanel/VBox/MainContent/OpeningView/SummaryBar"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ClaimRewardsBtn" type="Button" parent="Control/BazaarPanel/VBox/MainContent/OpeningView/SummaryBar/HBox"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+text = "Reclamar"
+
+[node name="GameOverPanel" type="ColorRect" parent="Control"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.02, 0.05, 0.88)
+
+[node name="Glow" type="TextureRect" parent="Control/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_gameover")
+expand_mode = 1
+
+[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HeartIcon" type="TextureRect" parent="Control/GameOverPanel/VBox"]
+custom_minimum_size = Vector2(170, 154)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("34_heart_broken")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="TitleLabel" type="Label" parent="Control/GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.36, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.01, 0.05, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 84
+text = "HAS CAÍDO"
+horizontal_alignment = 1
+
+[node name="RoomLabel" type="Label" parent="Control/GameOverPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.02, 0.05, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Nivel 1"
+horizontal_alignment = 1
+
+[node name="StatsHBox" type="HBoxContainer" parent="Control/GameOverPanel/VBox"]
+custom_minimum_size = Vector2(0, 176)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="EnemyCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
+custom_minimum_size = Vector2(156, 156)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
+
+[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/EnemyCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/EnemyCard/VBox"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("35_icon_enemy")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="EnemyKillLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/EnemyCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/EnemyCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 21
+text = "Enemigos"
+horizontal_alignment = 1
+
+[node name="MinibossCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
+custom_minimum_size = Vector2(156, 156)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
+
+[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/MinibossCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/MinibossCard/VBox"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("36_icon_miniboss")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="MinibossLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/MinibossCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/MinibossCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 21
+text = "Minijefes"
+horizontal_alignment = 1
+
+[node name="CoinCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
+custom_minimum_size = Vector2(156, 156)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
+
+[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/CoinCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/CoinCard/VBox"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_coin")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="CoinLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/CoinCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.36, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/CoinCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 21
+text = "Oro"
+horizontal_alignment = 1
+
+[node name="FichaCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
+custom_minimum_size = Vector2(156, 156)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
+
+[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/FichaCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/FichaCard/VBox"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_ficha")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="FichaLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/FichaCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.7, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/FichaCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 21
+text = "Fichas"
+horizontal_alignment = 1
+
+[node name="TicketCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
+custom_minimum_size = Vector2(156, 156)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
+
+[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/TicketCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/TicketCard/VBox"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_ticket")
+expand_mode = 1
+stretch_mode = 5
+size_flags_horizontal = 4
+
+[node name="TicketLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/TicketCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.8, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/TicketCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 21
+text = "Tickets"
+horizontal_alignment = 1
+
+[node name="ButtonsHBox" type="HBoxContainer" parent="Control/GameOverPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="Control/GameOverPanel/VBox/ButtonsHBox"]
+custom_minimum_size = Vector2(330, 88)
+layout_mode = 2
+focus_mode = 0
+theme_override_constants/icon_max_width = 48
+text = "Volver al lobby"
+icon = ExtResource("37_icon_home")
+expand_icon = false
+
+[node name="ReviveButton" type="Button" parent="Control/GameOverPanel/VBox/ButtonsHBox"]
+custom_minimum_size = Vector2(330, 88)
+layout_mode = 2
+focus_mode = 0
+theme_override_constants/icon_max_width = 48
+text = "Revivir (anuncio)"
+icon = ExtResource("38_icon_revive")
+expand_icon = false
+
+[node name="AdRewardPanel" type="ColorRect" parent="Control"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.96)
+
+[node name="VBox" type="VBoxContainer" parent="Control/AdRewardPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -330.0
+offset_right = 330.0
+offset_bottom = 330.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PromptContainer" type="VBoxContainer" parent="Control/AdRewardPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="Control/AdRewardPanel/VBox/PromptContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 44
+text = "BENDICIÓN RARA GRATIS"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Control/AdRewardPanel/VBox/PromptContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Disfruta de un breve anuncio patrocinado para obtener una carta rara aleatoria antes de entrar a la mazmorra."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PreviewCard" type="PanelContainer" parent="Control/AdRewardPanel/VBox/PromptContainer"]
+custom_minimum_size = Vector2(360, 230)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CardVBox" type="VBoxContainer" parent="Control/AdRewardPanel/VBox/PromptContainer/PreviewCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="RarityTag" type="Label" parent="Control/AdRewardPanel/VBox/PromptContainer/PreviewCard/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.45, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "[ CARTA RARA GARANTIZADA ]"
+horizontal_alignment = 1
+
+[node name="CardIcon" type="Label" parent="Control/AdRewardPanel/VBox/PromptContainer/PreviewCard/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "★"
+horizontal_alignment = 1
+
+[node name="BeggarIconHBox" type="HBoxContainer" parent="Control/AdRewardPanel/VBox/PromptContainer/PreviewCard/CardVBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HeartLabel" type="Label" parent="Control/AdRewardPanel/VBox/PromptContainer/PreviewCard/CardVBox/BeggarIconHBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "Vida"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="Control/AdRewardPanel/VBox/PromptContainer/PreviewCard/CardVBox/BeggarIconHBox"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardDesc" type="Label" parent="Control/AdRewardPanel/VBox/PromptContainer/PreviewCard/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.9)
+theme_override_font_sizes/font_size = 24
+text = "Poder arcano para iniciar tu viaje"
+horizontal_alignment = 1
+
+[node name="HBoxButtons" type="HBoxContainer" parent="Control/AdRewardPanel/VBox/PromptContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="WatchAdButton" type="Button" parent="Control/AdRewardPanel/VBox/PromptContainer/HBoxButtons"]
+custom_minimum_size = Vector2(320, 76)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 17
+text = ">ï¸ Ver Anuncio (3s)"
+
+[node name="ClosePromptButton" type="Button" parent="Control/AdRewardPanel/VBox/PromptContainer/HBoxButtons"]
+custom_minimum_size = Vector2(200, 76)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 16
+text = "Xï¸ Ahora no"
+
+[node name="AdPlayingContainer" type="VBoxContainer" parent="Control/AdRewardPanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="AdTitle" type="Label" parent="Control/AdRewardPanel/VBox/AdPlayingContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+text = "TRANSMITIENDO ANUNCIO"
+horizontal_alignment = 1
+
+[node name="AdBannerPanel" type="PanelContainer" parent="Control/AdRewardPanel/VBox/AdPlayingContainer"]
+custom_minimum_size = Vector2(420, 170)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="BannerVBox" type="VBoxContainer" parent="Control/AdRewardPanel/VBox/AdPlayingContainer/AdBannerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="BannerIcon" type="Label" parent="Control/AdRewardPanel/VBox/AdPlayingContainer/AdBannerPanel/BannerVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Abyss Adventure"
+horizontal_alignment = 1
+
+[node name="BannerText" type="Label" parent="Control/AdRewardPanel/VBox/AdPlayingContainer/AdBannerPanel/BannerVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.9)
+theme_override_font_sizes/font_size = 24
+text = "¡Patrocinador Oficial del Calabozo!
+Domina las cartas arcanas."
+horizontal_alignment = 1
+
+[node name="CountdownLabel" type="Label" parent="Control/AdRewardPanel/VBox/AdPlayingContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 30
+text = "Recompensa disponible en: 3s"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/AdRewardPanel/VBox/AdPlayingContainer"]
+custom_minimum_size = Vector2(420, 26)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 100.0
+show_percentage = false
+
+[node name="RewardContainer" type="VBoxContainer" parent="Control/AdRewardPanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="RewardTitle" type="Label" parent="Control/AdRewardPanel/VBox/RewardContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 44
+text = "¡RECOMPENSA OBTENIDA!"
+horizontal_alignment = 1
+
+[node name="CardHolder" type="CenterContainer" parent="Control/AdRewardPanel/VBox/RewardContainer"]
+custom_minimum_size = Vector2(0, 440)
+layout_mode = 2
+
+[node name="ClaimButton" type="Button" parent="Control/AdRewardPanel/VBox/RewardContainer"]
+custom_minimum_size = Vector2(340, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 17
+text = "¡EQUIPAR CARTA!"
+
+[node name="CreditsModal" type="ColorRect" parent="Control"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.96)
+
+[node name="VBox" type="VBoxContainer" parent="Control/CreditsModal"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -320.0
+offset_right = 340.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Control/CreditsModal/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "CRÉDITOS Y ATRIBUCIONES"
+horizontal_alignment = 1
+
+[node name="CreditsText" type="RichTextLabel" parent="Control/CreditsModal/VBox"]
+custom_minimum_size = Vector2(0, 440)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[center] [b][color=#64b5f6]MÚSICA DE FONDO[/color][/b] [/center]
+• [b]Ethernight Club[/b]
+  Kevin MacLeod (incompetech.com) — CC BY 4.0
+• [b]Laser Groove[/b]
+  Kevin MacLeod (incompetech.com) — CC BY 4.0
+• [b]Brain Dance[/b]
+  Kevin MacLeod (incompetech.com) — CC BY 4.0
+
+---------------------------------------------
+
+[center] [b][color=#81c784]EFECTOS DE SONIDO (SFX)[/color][/b] [/center]
+Licencia: [color=#a5d6a7]Creative Commons (freesound.org / pixabay)[/color]
+• [b]SirCartaux[/b] — Old School Brass Stab
+• [b]Joao_Janz[/b] — Roulette Wheel Spin Loop
+• [b]SilverDubloons[/b] — PickupCard05
+• [b]NoisyRedFox[/b] — Whoop2 / Coins3
+• [b]Reitanna[/b] — ooh!
+• [b]eardeer[/b] — explosion_high_to_low_1
+• [b]Breviceps[/b] — 8-Bit Countdown / Collect
+• [b]marokki[/b] — Plop Effect
+• [b]audley_fergine[/b] — Warning Alarm
+• [b]u_byub5wd934[/b] — Cashier Ka-Ching
+
+---------------------------------------------
+[center][color=#ffd54f]Card Hunter / Abyss Adventure[/color][/center]"
+
+[node name="CloseCreditsButton" type="Button" parent="Control/CreditsModal/VBox"]
+custom_minimum_size = Vector2(260, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.95, 0.45, 1)
+theme_override_font_sizes/font_size = 20
+text = "Cerrar"
+
+[node name="WardrobePanel" parent="Control" instance=ExtResource("8_wardrobe_panel")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PausePanel" type="ColorRect" parent="Control"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.94)
+
+[node name="VBox" type="VBoxContainer" parent="Control/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -300.0
+offset_right = 600.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="HeaderHBox" type="HBoxContainer" parent="Control/PausePanel/VBox"]
+layout_mode = 2
+
+[node name="HeaderSpacer" type="Control" parent="Control/PausePanel/VBox/HeaderHBox"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Control/PausePanel/VBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 48
+text = "PAUSA"
+horizontal_alignment = 1
+
+[node name="ClosePauseButton" type="Button" parent="Control/PausePanel/VBox/HeaderHBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+focus_mode = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="ContentHBox" type="HBoxContainer" parent="Control/PausePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 72
+alignment = 1
+
+[node name="DeckSection" type="VBoxContainer" parent="Control/PausePanel/VBox/ContentHBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="DeckTitle" type="Label" parent="Control/PausePanel/VBox/ContentHBox/DeckSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "Mazo de Cartas"
+horizontal_alignment = 1
+
+[node name="CardRow" type="HBoxContainer" parent="Control/PausePanel/VBox/ContentHBox/DeckSection"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PrevCardBtn" type="Button" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow"]
+custom_minimum_size = Vector2(48, 96)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="StackAnchor" type="Control" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow"]
+custom_minimum_size = Vector2(340, 397)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="EmptyDeckBox" type="VBoxContainer" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow/StackAnchor"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="EmptyIcon" type="Label" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow/StackAnchor/EmptyDeckBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = ""
+horizontal_alignment = 1
+
+[node name="EmptyTitle" type="Label" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow/StackAnchor/EmptyDeckBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.85, 1)
+theme_override_font_sizes/font_size = 34
+text = "Mazo Vacío"
+horizontal_alignment = 1
+
+[node name="EmptySub" type="Label" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow/StackAnchor/EmptyDeckBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.55, 0.65, 1)
+theme_override_font_sizes/font_size = 24
+text = "Sin cartas aún"
+horizontal_alignment = 1
+
+[node name="Slot2" type="Control" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow/StackAnchor"]
+custom_minimum_size = Vector2(320, 377)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -188.5
+offset_right = 160.0
+offset_bottom = 188.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(160, 188.5)
+mouse_filter = 2
+
+[node name="Slot1" type="Control" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow/StackAnchor"]
+custom_minimum_size = Vector2(320, 377)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -188.5
+offset_right = 160.0
+offset_bottom = 188.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(160, 188.5)
+mouse_filter = 2
+
+[node name="Slot0" type="Control" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow/StackAnchor"]
+custom_minimum_size = Vector2(320, 377)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -188.5
+offset_right = 160.0
+offset_bottom = 188.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(160, 188.5)
+mouse_filter = 2
+
+[node name="SwipeLayer" type="Control" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow/StackAnchor"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="NextCardBtn" type="Button" parent="Control/PausePanel/VBox/ContentHBox/DeckSection/CardRow"]
+custom_minimum_size = Vector2(48, 96)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="DeckCounterLabel" type="Label" parent="Control/PausePanel/VBox/ContentHBox/DeckSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 28
+text = "1 / 1"
+horizontal_alignment = 1
+
+[node name="SwipeHintLabel" type="Label" parent="Control/PausePanel/VBox/ContentHBox/DeckSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.72, 0.85, 1)
+theme_override_font_sizes/font_size = 20
+text = "Desliza o usa flechas"
+horizontal_alignment = 1
+
+[node name="OptionsSection" type="VBoxContainer" parent="Control/PausePanel/VBox/ContentHBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="AudioSection" type="VBoxContainer" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="MusicRow" type="HBoxContainer" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/AudioSection"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BtnMuteMusic" type="Button" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/AudioSection/MusicRow"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+focus_mode = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SliderMusic" type="HSlider" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/AudioSection/MusicRow"]
+custom_minimum_size = Vector2(290, 48)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="LabelMusicVal" type="Label" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/AudioSection/MusicRow"]
+visible = false
+layout_mode = 2
+
+[node name="SFXRow" type="HBoxContainer" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/AudioSection"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BtnMuteSFX" type="Button" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/AudioSection/SFXRow"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+focus_mode = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="SliderSFX" type="HSlider" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/AudioSection/SFXRow"]
+custom_minimum_size = Vector2(290, 48)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="LabelSFXVal" type="Label" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/AudioSection/SFXRow"]
+visible = false
+layout_mode = 2
+
+[node name="MasonrySection" type="HBoxContainer" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BtnTogglePerformance" type="Button" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/MasonrySection"]
+custom_minimum_size = Vector2(130, 186)
+layout_mode = 2
+focus_mode = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="RightVBox" type="VBoxContainer" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/MasonrySection"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TopHBox" type="HBoxContainer" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/MasonrySection/RightVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnToggleFullscreen" type="Button" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/MasonrySection/RightVBox/TopHBox"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+focus_mode = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="BtnToggleVibration" type="Button" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/MasonrySection/RightVBox/TopHBox"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+focus_mode = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="ResumeButton" type="Button" parent="Control/PausePanel/VBox/ContentHBox/OptionsSection/MasonrySection/RightVBox"]
+custom_minimum_size = Vector2(212, 74)
+layout_mode = 2
+focus_mode = 0
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="CoinFlyLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="CoinFlyContainer" type="Control" parent="CoinFlyLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="Control/RoulettePanel/VBox/RouletteButtons/TopRow/ShopButton" to="." method="_on_roulette_shop_button_pressed"]
+[connection signal="pressed" from="Control/ShopPanel/VBox/ShopCardsScroll/CenterContainer/ShopContentVBox/RerunContainer/RerunButton" to="." method="_on_shop_rerun_pressed"]
+[connection signal="pressed" from="Control/ShopPanel/VBox/HeaderHBox/CloseButton" to="." method="_on_shop_close_pressed"]
+[connection signal="pressed" from="Control/RoulettePanel/VBox/RouletteButtons/TopRow/DoubleRewardButton" to="." method="_on_double_reward_button_pressed"]
+[connection signal="pressed" from="Control/RoulettePanel/VBox/RouletteButtons/CollectRewardButton" to="." method="_on_collect_reward_button_pressed"]
+[connection signal="pressed" from="Control/GameOverPanel/VBox/ButtonsHBox/ReviveButton" to="." method="_on_revive_button_pressed"]
+[connection signal="pressed" from="Control/GameOverPanel/VBox/ButtonsHBox/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Control/AdRewardPanel/VBox/PromptContainer/HBoxButtons/WatchAdButton" to="." method="_on_watch_ad_button_pressed"]
+[connection signal="pressed" from="Control/AdRewardPanel/VBox/PromptContainer/HBoxButtons/ClosePromptButton" to="." method="_on_close_ad_prompt_pressed"]
+[connection signal="pressed" from="Control/AdRewardPanel/VBox/RewardContainer/ClaimButton" to="." method="_on_claim_ad_reward_pressed"]
+[connection signal="pressed" from="Control/BazaarPanel/VBox/HeaderHBox/CloseButton" to="." method="_on_bazaar_close_pressed"]
+[connection signal="pressed" from="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/DailyPackCard/VBox/BuyDailyPackBtn" to="." method="_on_buy_daily_pack_pressed"]
+[connection signal="pressed" from="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/BasicPackCard/VBox/BuyBasicPackBtn" to="." method="_on_buy_basic_pack_pressed"]
+[connection signal="pressed" from="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/CompletePackCard/VBox/BuyCompletePackBtn" to="." method="_on_buy_complete_pack_pressed"]
+[connection signal="pressed" from="Control/BazaarPanel/VBox/MainContent/CatalogView/CatalogVBox/PacksHBox/FortunePackCard/VBox/BuyFortunePackBtn" to="." method="_on_buy_fortune_pack_pressed"]
+[connection signal="pressed" from="Control/BazaarPanel/VBox/MainContent/OpeningView/SummaryBar/HBox/ClaimRewardsBtn" to="." method="_on_bazaar_claim_rewards_pressed"]

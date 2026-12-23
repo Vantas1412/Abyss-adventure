@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://bgkhi0d6g32bg"]
+
+[ext_resource type="Script" path="res://scripts/ui/bazaar_casilla.gd" id="1_casilla"]
+[ext_resource type="Texture2D" path="res://sprites/environment/pedestal_icon_bazar.png" id="2_bazaar_orb"]
+[ext_resource type="Texture2D" path="res://sprites/ui/Coin.png" id="3_coin"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+bg_color = Color(0.12, 0.08, 0.18, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.65, 0.4, 0.85, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_front"]
+bg_color = Color(0.18, 0.14, 0.08, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.82, 0.25, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 6
+
+[node name="BazaarCasilla" type="Control"]
+custom_minimum_size = Vector2(206, 244)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 206.0
+offset_bottom = 244.0
+pivot_offset = Vector2(103, 122)
+script = ExtResource("1_casilla")
+
+[node name="BackPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_back")
+
+[node name="Margin" type="MarginContainer" parent="BackPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="BackPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="IconCenter" type="CenterContainer" parent="BackPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="IconRect" type="TextureRect" parent="BackPanel/Margin/VBox/IconCenter"]
+custom_minimum_size = Vector2(112, 112)
+layout_mode = 2
+texture = ExtResource("2_bazaar_orb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuestionLabel" type="Label" parent="BackPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.15, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 42
+text = "?"
+horizontal_alignment = 1
+
+[node name="FrontPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_front")
+
+[node name="Margin" type="MarginContainer" parent="FrontPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="FrontPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="IconCenter" type="CenterContainer" parent="FrontPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="IconRect" type="TextureRect" parent="FrontPanel/Margin/VBox/IconCenter"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture = ExtResource("3_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RewardLabel" type="Label" parent="FrontPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2

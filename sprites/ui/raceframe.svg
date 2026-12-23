@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1346.46 708.66">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#Degradado_sin_nombre_84);
+      }
+
+      .cls-2 {
+        fill: url(#Degradado_sin_nombre_42-2);
+      }
+
+      .cls-3 {
+        fill: url(#Degradado_sin_nombre_79);
+      }
+
+      .cls-4 {
+        fill: url(#Degradado_sin_nombre_42-3);
+      }
+
+      .cls-5 {
+        fill: url(#Degradado_sin_nombre_42-4);
+      }
+
+      .cls-6 {
+        fill: url(#Degradado_sin_nombre_42);
+      }
+    </style>
+    <radialGradient id="Degradado_sin_nombre_42" data-name="Degradado sin nombre 42" cx="25.19" cy="354.33" fx="25.19" fy="354.33" r="399.84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3d484f"/>
+      <stop offset=".23" stop-color="#2e363c"/>
+      <stop offset=".48" stop-color="#242b2f"/>
+      <stop offset=".72" stop-color="#21272b"/>
+      <stop offset="1" stop-color="#16191c"/>
+    </radialGradient>
+    <radialGradient id="Degradado_sin_nombre_42-2" data-name="Degradado sin nombre 42" cx="673.23" cy="690.94" fx="673.23" fy="690.94" r="639.26" xlink:href="#Degradado_sin_nombre_42"/>
+    <radialGradient id="Degradado_sin_nombre_42-3" data-name="Degradado sin nombre 42" cx="1327.02" cy="350.2" fx="1327.02" fy="350.2" r="373.49" xlink:href="#Degradado_sin_nombre_42"/>
+    <linearGradient id="Degradado_sin_nombre_84" data-name="Degradado sin nombre 84" x1="673.23" y1="967.35" x2="673.23" y2="772" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3d484f"/>
+      <stop offset=".23" stop-color="#2e363c"/>
+      <stop offset=".48" stop-color="#242b2f"/>
+      <stop offset=".72" stop-color="#21272b"/>
+      <stop offset="1" stop-color="#16191c"/>
+    </linearGradient>
+    <linearGradient id="Degradado_sin_nombre_79" data-name="Degradado sin nombre 79" x1="70.86" y1="354.33" x2="1275.59" y2="354.33" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2b6125"/>
+      <stop offset=".5" stop-color="#459e3c"/>
+      <stop offset="1" stop-color="#2b6125"/>
+    </linearGradient>
+    <radialGradient id="Degradado_sin_nombre_42-4" data-name="Degradado sin nombre 42" cx="673.23" cy="17.71" fx="673.23" fy="17.71" r="679.02" xlink:href="#Degradado_sin_nombre_42"/>
+  </defs>
+  <g id="Capa_2-2" data-name="Capa 2">
+    <g>
+      <polygon class="cls-6" points="70.86 35.43 70.86 673.23 0 708.66 0 0 70.86 35.43"/>
+      <polygon class="cls-2" points="1346.46 708.66 0 708.66 70.86 673.23 1275.59 673.23 1346.46 708.66"/>
+      <polygon class="cls-4" points="1346.46 0 1346.46 708.66 1275.59 673.23 1275.59 35.43 1346.46 0"/>
+      <path class="cls-3" d="M70.86,35.43v637.8h1204.73V35.43H70.86ZM1240.16,637.8H141.73V106.3h1098.43v531.5Z"/>
+      <polygon class="cls-5" points="1346.46 0 1275.59 35.43 70.86 35.43 0 0 1346.46 0"/>
+    </g>
+  </g>
+</svg>

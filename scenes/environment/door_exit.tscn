@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cdoorexit01"]
+
+[ext_resource type="Script" path="res://scripts/environment/door_exit.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(90, 60)
+
+[node name="DoorExit" type="Area2D"]
+collision_layer = 0
+collision_mask = 33
+script = ExtResource("1_door")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -100.0
+offset_top = -54.0
+offset_right = 100.0
+offset_bottom = -31.0
+theme_override_font_sizes/font_size = 13
+text = "SALIDA"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d1starburst01"]
+
+[ext_resource type="Texture2D" path="res://sprites/particles/star.png" id="1_star"]
+[ext_resource type="Script" path="res://scripts/effects/star_burst.gd" id="2_burst"]
+
+[sub_resource type="Curve" id="Curve_star_scale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.65, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_star_fade"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[node name="StarBurst" type="CPUParticles2D"]
+emitting = false
+amount = 8
+texture = ExtResource("1_star")
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.95
+spread = 180.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 60.0
+initial_velocity_max = 140.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+damping_min = 40.0
+damping_max = 80.0
+scale_amount_min = 0.12
+scale_amount_max = 0.22
+scale_amount_curve = SubResource("Curve_star_scale")
+color_ramp = SubResource("Gradient_star_fade")
+script = ExtResource("2_burst")

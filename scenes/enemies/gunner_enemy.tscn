@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cengunner01"]
+
+[ext_resource type="Script" path="res://scripts/enemies/gunner_enemy.gd" id="1_gunner"]
+[ext_resource type="Texture2D" path="res://sprites/characters/artillero.png" id="2_artillero"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.12, 0.12, 0.15, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.18, 0.55, 1.0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="GunnerEnemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_gunner")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(-0.4251, 0.4251)
+texture = ExtResource("2_artillero")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="HPBar" type="ProgressBar" parent="."]
+offset_left = -30.0
+offset_top = -52.0
+offset_right = 30.0
+offset_bottom = -44.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+max_value = 30.0
+value = 30.0
+show_percentage = false

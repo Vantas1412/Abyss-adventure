@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/ecolab/
+/nuevo-proyecto-de-juego/
+/extension_api.json
+/Card Hunter.*

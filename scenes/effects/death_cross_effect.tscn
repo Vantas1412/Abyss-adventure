@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://swkdl0g14w0s"]
+
+[ext_resource type="Script" path="res://scripts/effects/death_cross_effect.gd" id="1_cross_script"]
+[ext_resource type="Texture2D" path="res://sprites/particles/cross.png" id="2_cross_tex"]
+
+[node name="DeathCrossEffect" type="Node2D"]
+z_index = 5
+script = ExtResource("1_cross_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_cross_tex")

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cpickupitem01"]
+
+[ext_resource type="Script" path="res://scripts/items/pickup_item.gd" id="1_pickup"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 26.0
+
+[node name="PickupItem" type="Area2D"]
+z_index = 10
+z_as_relative = false
+collision_layer = 16
+collision_mask = 33
+script = ExtResource("1_pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = -60.0
+offset_top = -38.0
+offset_right = 60.0
+offset_bottom = -15.0
+theme_override_font_sizes/font_size = 15
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1

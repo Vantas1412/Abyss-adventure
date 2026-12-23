@@ -1,0 +1,718 @@
+[gd_scene format=3 uid="uid://bullrace01scene"]
+
+[ext_resource type="Script" path="res://scripts/minigames/bull_race.gd" id="1_race"]
+[ext_resource type="Texture2D" path="res://sprites/ui/ticket.png" id="2_ticket"]
+[ext_resource type="Texture2D" path="res://sprites/ui/Coin.png" id="3_coin"]
+[ext_resource type="Texture2D" path="res://sprites/ui/ficha.png" id="4_ficha"]
+[ext_resource type="Texture2D" uid="uid://clomgmxryo4ay" path="res://sprites/ui/ficha_negra.png" id="11_ficha_negra"]
+[ext_resource type="Texture2D" path="res://sprites/ui/cards/backcardcarta.png" id="5_card_back"]
+[ext_resource type="Texture2D" path="res://sprites/characters/toro_red.png" id="6_toro_red"]
+[ext_resource type="Texture2D" path="res://sprites/characters/toro_blue.png" id="7_toro_blue"]
+[ext_resource type="Texture2D" path="res://sprites/characters/toro_green.png" id="8_toro_green"]
+[ext_resource type="Texture2D" path="res://sprites/characters/toro.png" id="9_toro_classic"]
+[ext_resource type="Texture2D" path="res://sprites/ui/raceframe.svg" id="10_raceframe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prize_panel"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.10, 0.12, 0.16, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.3, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bet_card"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.12, 0.14, 0.18, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.35, 0.45, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sel_border"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.85, 0.25, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_result_card"]
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 18.0
+bg_color = Color(0.08, 0.10, 0.14, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.85, 0.3, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_left = 18
+corner_radius_bottom_right = 18
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 12
+
+[node name="BullRace" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_race")
+
+[node name="BettingPanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="BettingPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.94)
+
+[node name="Header" type="HBoxContainer" parent="BettingPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 18.0
+offset_right = -40.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="BettingPanel/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 46
+text = "CARRERA"
+vertical_alignment = 1
+
+[node name="TicketsContainer" type="HBoxContainer" parent="BettingPanel/Header"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TicketIcon" type="TextureRect" parent="BettingPanel/Header/TicketsContainer"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_ticket")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TicketsLabel" type="Label" parent="BettingPanel/Header/TicketsContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.06, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 40
+text = "0"
+vertical_alignment = 1
+
+[node name="BtnClose" type="Button" parent="BettingPanel/Header"]
+custom_minimum_size = Vector2(150, 64)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 22
+text = "Cerrar"
+
+[node name="Content" type="CenterContainer" parent="BettingPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 84.0
+offset_bottom = -122.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="BettingPanel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 34
+alignment = 1
+
+[node name="PrizePanel" type="PanelContainer" parent="BettingPanel/Content/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_prize_panel")
+
+[node name="HBox" type="HBoxContainer" parent="BettingPanel/Content/VBox/PrizePanel"]
+layout_mode = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="PrizeHeader" type="Label" parent="BettingPanel/Content/VBox/PrizePanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 34
+text = "PREMIO"
+
+[node name="GoldItem" type="HBoxContainer" parent="BettingPanel/Content/VBox/PrizePanel/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="BettingPanel/Content/VBox/PrizePanel/HBox/GoldItem"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("3_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BettingPanel/Content/VBox/PrizePanel/HBox/GoldItem"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "100"
+
+[node name="ChipsItem" type="HBoxContainer" parent="BettingPanel/Content/VBox/PrizePanel/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="BettingPanel/Content/VBox/PrizePanel/HBox/ChipsItem"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("4_ficha")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BettingPanel/Content/VBox/PrizePanel/HBox/ChipsItem"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "20"
+
+[node name="CardsItem" type="HBoxContainer" parent="BettingPanel/Content/VBox/PrizePanel/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="BettingPanel/Content/VBox/PrizePanel/HBox/CardsItem"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("5_card_back")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BettingPanel/Content/VBox/PrizePanel/HBox/CardsItem"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "5"
+
+[node name="BlackChipsItem" type="HBoxContainer" parent="BettingPanel/Content/VBox/PrizePanel/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="BettingPanel/Content/VBox/PrizePanel/HBox/BlackChipsItem"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("11_ficha_negra")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BettingPanel/Content/VBox/PrizePanel/HBox/BlackChipsItem"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "1"
+
+[node name="BullsSection" type="VBoxContainer" parent="BettingPanel/Content/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BullsHBox" type="HBoxContainer" parent="BettingPanel/Content/VBox/BullsSection"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Bull0" type="Button" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox"]
+custom_minimum_size = Vector2(258, 270)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_bet_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bet_card")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bet_card")
+
+[node name="VBox" type="VBoxContainer" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Sprite" type="TextureRect" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull0/VBox"]
+custom_minimum_size = Vector2(200, 170)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_toro_red")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull0/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 36
+text = "Carmesí"
+horizontal_alignment = 1
+
+[node name="SelectionBorder" type="Panel" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull0"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sel_border")
+
+[node name="Bull1" type="Button" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox"]
+custom_minimum_size = Vector2(258, 270)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_bet_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bet_card")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bet_card")
+
+[node name="VBox" type="VBoxContainer" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Sprite" type="TextureRect" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull1/VBox"]
+custom_minimum_size = Vector2(200, 170)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_toro_blue")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull1/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.35, 0.65, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "Zafiro"
+horizontal_alignment = 1
+
+[node name="SelectionBorder" type="Panel" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull1"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sel_border")
+
+[node name="Bull2" type="Button" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox"]
+custom_minimum_size = Vector2(258, 270)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_bet_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bet_card")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bet_card")
+
+[node name="VBox" type="VBoxContainer" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Sprite" type="TextureRect" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull2/VBox"]
+custom_minimum_size = Vector2(200, 170)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_toro_green")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull2/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.35, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 36
+text = "Esmeralda"
+horizontal_alignment = 1
+
+[node name="SelectionBorder" type="Panel" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull2"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sel_border")
+
+[node name="Bull3" type="Button" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox"]
+custom_minimum_size = Vector2(258, 270)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_bet_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bet_card")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bet_card")
+
+[node name="VBox" type="VBoxContainer" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Sprite" type="TextureRect" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull3/VBox"]
+custom_minimum_size = Vector2(200, 170)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_toro_classic")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull3/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 0.4, 1)
+theme_override_font_sizes/font_size = 36
+text = "Sombrío"
+horizontal_alignment = 1
+
+[node name="SelectionBorder" type="Panel" parent="BettingPanel/Content/VBox/BullsSection/BullsHBox/Bull3"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sel_border")
+
+[node name="Footer" type="VBoxContainer" parent="BettingPanel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -122.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="BtnBet" type="Button" parent="BettingPanel/Footer"]
+custom_minimum_size = Vector2(400, 92)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_constants/icon_max_width = 52
+icon = ExtResource("2_ticket")
+icon_alignment = 2
+text = "Apostar 1"
+
+[node name="RacePanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="RacePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.04, 0.98)
+
+[node name="TVFrame" type="Control" parent="RacePanel"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = 40.0
+offset_right = -60.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TrackViewport" type="Control" parent="RacePanel/TVFrame"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = 94.0
+offset_right = -90.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TrackBg" type="ColorRect" parent="RacePanel/TVFrame/TrackViewport"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.28, 0.14, 1)
+
+[node name="TrackSurface" type="Control" parent="RacePanel/TVFrame/TrackViewport"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FinishLine" type="Control" parent="RacePanel/TVFrame/TrackViewport/TrackSurface"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 2400.0
+offset_right = 2440.0
+grow_vertical = 2
+
+[node name="CheckeredBar" type="ColorRect" parent="RacePanel/TVFrame/TrackViewport/TrackSurface/FinishLine"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="MetaLabel" type="Label" parent="RacePanel/TVFrame/TrackViewport/TrackSurface/FinishLine"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 14.0
+offset_right = 60.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "META"
+horizontal_alignment = 1
+
+[node name="RaceFrameRect" type="TextureRect" parent="RacePanel/TVFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_raceframe")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TVHeader" type="HBoxContainer" parent="RacePanel/TVFrame"]
+z_index = 10
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 130.0
+offset_top = 38.0
+offset_right = -100.0
+offset_bottom = 90.0
+grow_horizontal = 2
+
+[node name="YourHorseLabel" type="Label" parent="RacePanel/TVFrame/TVHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = "Tu toro: Zafiro"
+
+[node name="Spacer" type="Control" parent="RacePanel/TVFrame/TVHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerLabel" type="Label" parent="RacePanel/TVFrame/TVHeader"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
+text = "5.0"
+horizontal_alignment = 2
+
+[node name="FinishBanner" type="Label" parent="RacePanel/TVFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -60.0
+offset_right = 450.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 72
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultsPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="ResultsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.94)
+
+[node name="ResultCard" type="PanelContainer" parent="ResultsPanel"]
+custom_minimum_size = Vector2(960, 600)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -300.0
+offset_right = 480.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_result_card")
+
+[node name="VBox" type="VBoxContainer" parent="ResultsPanel/ResultCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="ResultsPanel/ResultCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+
+[node name="DescLabel" type="Label" parent="ResultsPanel/ResultCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="RewardBox" type="HBoxContainer" parent="ResultsPanel/ResultCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="CardsScroll" type="ScrollContainer" parent="ResultsPanel/ResultCard/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 232)
+layout_mode = 2
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 0
+
+[node name="CardsHBox" type="HBoxContainer" parent="ResultsPanel/ResultCard/VBox/CardsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnContinue" type="Button" parent="ResultsPanel/ResultCard/VBox"]
+custom_minimum_size = Vector2(360, 84)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Continuar"

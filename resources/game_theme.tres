@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://d3mtheme001"]
+
+[ext_resource type="FontFile" uid="uid://bcgtsljmp8cpm" path="res://fonts/BubblegumSans-Regular.ttf" id="1_font"]
+
+[sub_resource type="SystemFont" id="SystemFont_emoji"]
+font_names = PackedStringArray("Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "Android Emoji")
+
+[sub_resource type="FontVariation" id="FontVariation_main"]
+fallbacks = Array[Font]([SubResource("SystemFont_emoji")])
+base_font = ExtResource("1_font")
+
+[resource]
+default_font = SubResource("FontVariation_main")

@@ -1,0 +1,62 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Card Hunter"
+run/main_scene="res://scenes/levels/level_01.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+run/max_fps=60
+config/icon="res://icon.svg"
+
+[autoload]
+
+SoundManager="*res://scripts/audio/sound_manager.gd"
+LocalizationManager="*res://scripts/autoload/localization_manager.gd"
+GameSettings="*res://scripts/utils/game_settings.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="res://resources/game_theme.tres"
+
+[input_devices]
+
+buffering/agile_event_flushing=true
+pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+2d_physics/layer_1="Walls"
+2d_physics/layer_2="Enemies"
+2d_physics/layer_3="EnemyProjectiles"
+2d_physics/layer_4="PlayerProjectiles"
+2d_physics/layer_5="Pickups"
+2d_physics/layer_6="Player"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0666667, 0.129412, 0.117647, 1)
