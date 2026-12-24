@@ -5,7 +5,7 @@ const SCENE: PackedScene = preload("res://scenes/effects/smoke_burst.tscn")
 
 ## Máximo de ráfagas simultáneas: con la pantalla llena no se distinguen y cuestan rendimiento
 const MAX_ACTIVE: int = 10
-const MAX_ACTIVE_PERFORMANCE: int = 3
+const MAX_ACTIVE_PERFORMANCE: int = 5
 static var _active: int = 0
 
 func _ready() -> void:

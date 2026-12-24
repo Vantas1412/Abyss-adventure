@@ -326,7 +326,7 @@ func set_projectile_variant(proj_id: String) -> void:
 	equipped_projectile = proj_id
 
 func _setup_stela_trail() -> void:
-	if is_instance_valid(_stela_trail) or (GameSettings and GameSettings.is_performance_mode()):
+	if is_instance_valid(_stela_trail):
 		return
 	_stela_trail = Line2D.new()
 	_stela_trail.name = "StelaTrail"
@@ -366,11 +366,11 @@ func _update_stela_trail(delta: float) -> void:
 	if is_moving and not is_dead and not is_room_transitioning:
 		if _stela_trail_points.is_empty() or _stela_trail_points[0].distance_to(cur_pos) > 7.0:
 			_stela_trail_points.push_front(cur_pos)
-			if _stela_trail_points.size() > 14:
+			if _stela_trail_points.size() > (8 if GameSettings.is_performance_mode() else 14):
 				_stela_trail_points.pop_back()
 				
 		_stela_sparkle_timer += delta
-		if _stela_sparkle_timer >= 0.13:
+		if _stela_sparkle_timer >= (0.26 if GameSettings.is_performance_mode() else 0.13):
 			_stela_sparkle_timer = 0.0
 			var s_def: Dictionary = StelaManager.get_stela_def(equipped_stela)
 			var s_color: Color = s_def.get("color_particle", Color(1.0, 0.9, 0.35, 0.8))
@@ -817,8 +817,8 @@ func take_damage(amount: int, source: Variant = null) -> void:
 	var valid_source: Node2D = null
 	if source is Node2D and is_instance_valid(source):
 		valid_source = source
-		last_damage_source = valid_source
 		last_damage_pos = valid_source.global_position
+	last_damage_source = valid_source # sin fuente conocida, el daño cuenta como del entorno
 		
 	# Carta Asustadiza: aumenta la invulnerabilidad tras daño en +1s por acumulación
 	var invuln_duration: float = 0.65 + float(asustadiza_stacks) * 1.0
@@ -880,20 +880,7 @@ func take_damage(amount: int, source: Variant = null) -> void:
 		tween.tween_property(sprite, "modulate", Color.WHITE, 0.2)
 		
 	if current_health <= 0:
-		var killer = valid_source if is_instance_valid(valid_source) else (last_damage_source if is_instance_valid(last_damage_source) else null)
-		var killer_pos = killer.global_position if is_instance_valid(killer) else last_damage_pos
-		if not is_instance_valid(killer) and killer_pos == Vector2.ZERO:
-			# Fallback: buscar el enemigo más cercano
-			var enemies = get_tree().get_nodes_in_group("enemies")
-			var min_d = 999999.0
-			for e in enemies:
-				if is_instance_valid(e) and e is Node2D:
-					var d = global_position.distance_to(e.global_position)
-					if d < min_d:
-						min_d = d
-						killer = e
-						killer_pos = e.global_position
-		_die(killer, killer_pos)
+		_die(valid_source, last_damage_pos)
 
 func _die(killer: Node2D = null, killer_pos: Vector2 = Vector2.ZERO) -> void:
 	is_dead = true
@@ -908,13 +895,9 @@ func _die(killer: Node2D = null, killer_pos: Vector2 = Vector2.ZERO) -> void:
 	if sprite:
 		sprite.material = null
 	_current_glow_buff = ""
-	player_died.emit(killer, killer_pos)
 	if sprite:
 		sprite.visible = true
-		var tween := create_tween()
-		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-		tween.tween_property(sprite, "rotation", PI / 2.0, 0.25)
-		tween.tween_property(sprite, "modulate", Color(0.55, 0.55, 0.6, 1.0), 0.3)
+	player_died.emit(killer, killer_pos) # la animación la lleva DeathSequence
 
 func revive() -> void:
 	controls_enabled = true
@@ -1602,9 +1585,6 @@ func _check_and_attack() -> void:
 	if target and is_instance_valid(target) and global_position.distance_to(target.global_position) <= attack_range:
 		attack_timer = attack_cooldown
 		_shoot_projectile((target.global_position - global_position).normalized())
-	elif Input.is_key_pressed(KEY_SPACE):
-		attack_timer = attack_cooldown
-		_shoot_projectile(last_facing_dir)
 
 func _shoot_projectile(base_dir: Vector2) -> void:
 	if base_dir == Vector2.ZERO:
@@ -1740,7 +1720,7 @@ func _update_dash(delta: float) -> void:
 	velocity = _dash_dir * (DASH_SPEED if dash_timer > 0.0 else move_speed)
 	_dash_ghost_timer -= delta
 	if _dash_ghost_timer <= 0.0:
-		_dash_ghost_timer = 0.07 if GameSettings.is_performance_mode() else 0.028
+		_dash_ghost_timer = 0.045 if GameSettings.is_performance_mode() else 0.028
 		_spawn_trail_ghost()
 	if has_combo("paso_fantasma"):
 		for enemy in get_tree().get_nodes_in_group("enemies"):

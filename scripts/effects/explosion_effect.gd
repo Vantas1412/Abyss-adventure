@@ -6,6 +6,7 @@ const RANGE_EXP_TEX: Texture2D = preload("res://sprites/particles/range exp.png"
 
 ## A partir de este número de explosiones a la vez, las nuevas muestran solo la onda expansiva (sin humo ni chispas)
 const MAX_WITH_PARTICLES: int = 6
+const MAX_WITH_PARTICLES_PERFORMANCE: int = 3
 static var _active: int = 0
 
 @onready var smoke_particles: CPUParticles2D = $SmokeParticles
@@ -47,7 +48,14 @@ func play_explosion(pos: Vector2, p_scale: float = 1.0, play_sfx: bool = false) 
 		get_tree().root.get_node("SoundManager").play_explosion()
 		
 	var particle_scale: float = clampf(p_scale, 0.7, 1.8)
-	var with_particles: bool = _active <= MAX_WITH_PARTICLES and not GameSettings.is_performance_mode()
+	var is_perf: bool = GameSettings.is_performance_mode()
+	var with_particles: bool = _active <= (MAX_WITH_PARTICLES_PERFORMANCE if is_perf else MAX_WITH_PARTICLES)
+	if is_perf and with_particles:
+		# Menos piezas, el mismo tamaño de explosión
+		if smoke_particles:
+			smoke_particles.amount = 5
+		if spark_particles:
+			spark_particles.amount = 4
 	# 1. Configurar y disparar partículas de humo/fuego amarillo-naranja
 	if smoke_particles and with_particles:
 		smoke_particles.scale_amount_min = 1.25 * particle_scale

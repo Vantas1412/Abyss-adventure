@@ -101,6 +101,7 @@ static func _format_desc_bbcode(text: String) -> String:
 
 var _shader_mat: ShaderMaterial = null
 var _glow_mat: ShaderMaterial = null
+var _soft_glow: Panel = null
 var _target_tilt: Vector2 = Vector2.ZERO
 var _current_tilt: Vector2 = Vector2.ZERO
 var _front_texture: Texture2D = null
@@ -264,15 +265,16 @@ func _apply_performance_mode() -> void:
 		if texture_rect:
 			texture_rect.material = null
 		if card_glow:
-			card_glow.visible = false
-		if _glitter_particles:
-			_glitter_particles.visible = false
-			_glitter_particles.emitting = false
+			card_glow.material = null
+			card_glow.color = Color.TRANSPARENT # el brillo lo pone SoftGlow
 	else:
 		if texture_rect and _shader_mat:
 			texture_rect.material = _shader_mat
 		if card_glow and _glow_mat:
 			card_glow.material = _glow_mat
+			card_glow.color = Color.WHITE
+	if _soft_glow:
+		_soft_glow.visible = is_perf
 
 func _process(delta: float) -> void:
 	# Animación idle de levitación, rotación e inclinación suave
@@ -606,9 +608,10 @@ func _refresh_ui() -> void:
 			action_button.visible = false
 
 func _apply_glow_parameters() -> void:
-	if not _glow_mat or (GameSettings and GameSettings.is_performance_mode()):
-		if card_glow:
-			card_glow.visible = false
+	if GameSettings and GameSettings.is_performance_mode():
+		_apply_soft_glow()
+		return
+	if not _glow_mat:
 		return
 	var w: float = card_size.x
 	var h: float = card_size.y
@@ -633,6 +636,29 @@ func _apply_glow_parameters() -> void:
 		_glow_mat.set_shader_parameter("glow_falloff", 1.85)
 		_glow_mat.set_shader_parameter("pulse_speed", 2.2)
 		_glow_mat.set_shader_parameter("pulse_amount", 0.12)
+
+## Brillo del modo rendimiento: la sombra de un StyleBoxFlat alrededor de la carta, sin shader
+func _apply_soft_glow() -> void:
+	if not card_glow:
+		return
+	if not _soft_glow:
+		_soft_glow = Panel.new()
+		_soft_glow.name = "SoftGlow"
+		_soft_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card_glow.add_child(_soft_glow)
+		_soft_glow.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var gm: float = _glow_margin()
+	_soft_glow.offset_left = gm + 3.0
+	_soft_glow.offset_top = gm + 3.0
+	_soft_glow.offset_right = -gm - 3.0
+	_soft_glow.offset_bottom = -gm - 3.0
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color.TRANSPARENT
+	box.set_corner_radius_all(int(CARD_CORNER_RADIUS))
+	box.shadow_size = int(gm + 6.0)
+	box.shadow_color = Color(0.80, 0.42, 1.0, 0.75) if _is_rare else Color(0.22, 0.92, 0.42, 0.6)
+	_soft_glow.add_theme_stylebox_override("panel", box)
+	_soft_glow.visible = true
 
 func _setup_glitter_particles() -> void:
 	if _glitter_particles and is_instance_valid(_glitter_particles):
@@ -685,10 +711,6 @@ func _setup_glitter_particles() -> void:
 func _apply_glitter_parameters() -> void:
 	if not _glitter_particles:
 		return
-	if GameSettings and GameSettings.is_performance_mode():
-		_glitter_particles.visible = false
-		_glitter_particles.emitting = false
-		return
 	var w: float = card_size.x
 	var h: float = card_size.y
 	_glitter_particles.position = Vector2(w * 0.5, h * 0.5)
@@ -721,6 +743,8 @@ func _apply_glitter_parameters() -> void:
 		_glitter_particles.color_initial_ramp = null
 		_glitter_particles.color = Color(1.0, 0.9, 0.7, 0.95)
 		_glitter_particles.amount = 6
+	if GameSettings and GameSettings.is_performance_mode():
+		_glitter_particles.amount = maxi(3, _glitter_particles.amount / 2)
 
 func _load_texture_by_id(id: String) -> Texture2D:
 	var path_map = {

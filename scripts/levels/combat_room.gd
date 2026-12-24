@@ -147,6 +147,7 @@ var _explosion_buff_pos: Vector2 = Vector2.ZERO
 var is_hard_mode: bool = false
 var _floor_canvas: Node2D = null
 var _platforms_container: Node2D = null
+var _baked_floor: BakedFloor = null # solo en modo rendimiento
 var _ao_canvas: Node2D = null
 var _lava_container: Node2D = null
 var _hazard_canvas: Node2D = null
@@ -243,11 +244,25 @@ func _queue_hazards_redraw() -> void:
 func _on_floor_canvas_draw() -> void:
 	if _current_polygon.is_empty() or not _floor_canvas:
 		return
+	if is_instance_valid(_baked_floor) and _baked_floor.is_ready_to_draw:
+		_baked_floor.draw_on(_floor_canvas)
+	else:
+		_paint_floor(_floor_canvas)
+
+func _paint_floor(canvas: CanvasItem) -> void:
 	# 1. Relleno base del suelo de la mazmorra: color #11211e solicitado
-	_floor_canvas.draw_colored_polygon(_current_polygon, Color("11211e"))
-	# 2. Suelo procedural por tiles: roca sin outline, pasto y rocas de transición (o tiles de 100x100 en modo rendimiento)
+	canvas.draw_colored_polygon(_current_polygon, Color("11211e"))
+	# 2. Suelo procedural por tiles: roca sin outline, pasto y rocas de transición
 	if not _floor_data.is_empty():
-		ProceduralFloorGenerator.draw_floor_tiles(_floor_canvas, _floor_data)
+		ProceduralFloorGenerator.draw_floor_tiles(canvas, _floor_data)
+
+func _update_baked_floor(performance: bool) -> void:
+	if is_instance_valid(_baked_floor):
+		_baked_floor.queue_free()
+	_baked_floor = null
+	if performance and not _current_polygon.is_empty():
+		_baked_floor = BakedFloor.create(_floor_canvas, _room_bounds.grow(24.0), _paint_floor, _update_floor_canvas)
+	_update_floor_canvas()
 
 func _on_ao_canvas_draw() -> void:
 	# Oclusión ambiental perimetral omitida: paredes invisibles sin sombra de muro
@@ -420,16 +435,7 @@ func _update_floor_canvas() -> void:
 
 func _ready() -> void:
 	add_to_group("combat_room")
-	if GameSettings:
-		GameSettings.performance_mode_changed.connect(_on_performance_mode_changed)
-
-func _on_performance_mode_changed(_enabled: bool) -> void:
-	if _current_polygon.is_empty():
-		return
-	var grass_col: Color = ProceduralFloorGenerator.get_grass_color_for_level(room_number)
-	var floor_seed: int = room_number * 104729 + (500 if is_hard_mode else 0)
-	_floor_data = ProceduralFloorGenerator.generate_floor_data(_current_polygon, _room_bounds, floor_seed, grass_col, room_number)
-	_update_floor_canvas()
+	GameSettings.performance_mode_changed.connect(_update_baked_floor)
 
 func _reset_player_burn_color() -> void:
 	if not is_inside_tree():
@@ -467,7 +473,8 @@ func setup_room(level_num: int, p_is_hard_mode: bool = false, p_forced_hazard: H
 	var floor_seed: int = level_num * 104729 + (500 if is_hard_mode else 0)
 	var grass_col: Color = ProceduralFloorGenerator.get_grass_color_for_level(level_num)
 	_floor_data = ProceduralFloorGenerator.generate_floor_data(_current_polygon, _room_bounds, floor_seed, grass_col, level_num)
-	_update_floor_canvas()
+	_ensure_room_layers()
+	_update_baked_floor(GameSettings.is_performance_mode())
 	if not has_node("AmbientMotes"):
 		var motes := AmbientMotes.create(self, _room_bounds.size, grass_col.lightened(0.55), 34)
 		motes.position = _room_bounds.get_center()
@@ -612,7 +619,12 @@ func _spawn_lava_sprites() -> void:
 			mat.set_shader_parameter("max_brightness", 1.45)
 			spr.material = mat
 		else:
-			spr.modulate = Color(1.15, 0.95, 0.85, 0.95)
+			# Sin shader: cada charco late con un cambio suave de brillo
+			spr.modulate = Color(0.95, 0.85, 0.80, 0.95)
+			var pulse := spr.create_tween().set_loops()
+			pulse.tween_interval(fmod(p_seed, 1.0))
+			pulse.tween_property(spr, "modulate", Color(1.45, 1.10, 0.90, 1.0), 1.1).set_trans(Tween.TRANS_SINE)
+			pulse.tween_property(spr, "modulate", Color(0.95, 0.85, 0.80, 0.95), 1.1).set_trans(Tween.TRANS_SINE)
 			
 		_lava_container.add_child(spr)
 

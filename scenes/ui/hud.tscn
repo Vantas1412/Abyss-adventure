@@ -15,9 +15,11 @@
 [ext_resource type="Texture2D" path="res://sprites/ui/packs/pack_basico.png" id="31_pack_basico"]
 [ext_resource type="Texture2D" path="res://sprites/ui/packs/pack_grande.png" id="32_pack_grande"]
 [ext_resource type="Texture2D" path="res://sprites/ui/packs/pack_fortuna.png" id="33_pack_fortuna"]
-[ext_resource type="Texture2D" path="res://sprites/ui/corazon_roto.png" id="34_heart_broken"]
-[ext_resource type="Texture2D" path="res://sprites/ui/icon_enemy.png" id="35_icon_enemy"]
-[ext_resource type="Texture2D" path="res://sprites/ui/icon_miniboss.png" id="36_icon_miniboss"]
+[ext_resource type="Texture2D" uid="uid://bxdnxhmm7h5jc" path="res://sprites/ui/menu_gameover_enemykill.png" id="13_go_enemy"]
+[ext_resource type="Texture2D" uid="uid://dqp74ic5eyyjk" path="res://sprites/ui/menu_gameover_minibosscount.png" id="14_go_miniboss"]
+[ext_resource type="Texture2D" uid="uid://cqa7e32naf7sq" path="res://sprites/ui/menu_gameover_coin.png" id="15_go_coin"]
+[ext_resource type="Texture2D" uid="uid://dcokkn5gd6y0t" path="res://sprites/ui/menu_gameover_ficha.png" id="16_go_ficha"]
+[ext_resource type="Texture2D" uid="uid://cn6mn535vetsd" path="res://sprites/ui/menu_gameover_ticket.png" id="17_go_ticket"]
 [ext_resource type="Texture2D" path="res://sprites/ui/icono_inicio.png" id="37_icon_home"]
 [ext_resource type="Texture2D" path="res://sprites/ui/icono_revivir.png" id="38_icon_revive"]
 
@@ -289,22 +291,6 @@ height = 128
 fill = 1
 fill_from = Vector2(0.5, 0.3)
 fill_to = Vector2(1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gameover_card"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
-bg_color = Color(0.09, 0.08, 0.14, 0.94)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.42, 0.36, 0.52, 0.9)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_left = 18
-corner_radius_bottom_right = 18
 
 [node name="HUD" type="CanvasLayer"]
 layer = 20
@@ -1494,17 +1480,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 16
 alignment = 1
-
-[node name="HeartIcon" type="TextureRect" parent="Control/GameOverPanel/VBox"]
-custom_minimum_size = Vector2(170, 154)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("34_heart_broken")
-expand_mode = 1
-stretch_mode = 5
-size_flags_horizontal = 4
 
 [node name="TitleLabel" type="Label" parent="Control/GameOverPanel/VBox"]
 layout_mode = 2
@@ -1525,191 +1502,132 @@ text = "Nivel 1"
 horizontal_alignment = 1
 
 [node name="StatsHBox" type="HBoxContainer" parent="Control/GameOverPanel/VBox"]
-custom_minimum_size = Vector2(0, 176)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="EnemyCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
-custom_minimum_size = Vector2(156, 156)
+[node name="KillsVBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
-
-[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/EnemyCard"]
-layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/EnemyCard/VBox"]
-custom_minimum_size = Vector2(56, 56)
+[node name="MinibossCard" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/KillsVBox"]
+custom_minimum_size = Vector2(220, 99)
 layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("35_icon_enemy")
+texture = ExtResource("14_go_miniboss")
 expand_mode = 1
 stretch_mode = 5
-size_flags_horizontal = 4
 
-[node name="EnemyKillLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/EnemyCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 40
+[node name="MinibossLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/KillsVBox/MinibossCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_top = 0.05
+anchor_right = 0.98
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.98, 0.22, 0.28, 1)
+theme_override_fonts/font = ExtResource("11_bubblegum")
+theme_override_font_sizes/font_size = 38
 text = "0"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/EnemyCard/VBox"]
+[node name="EnemyKillCard" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/KillsVBox"]
+custom_minimum_size = Vector2(220, 99)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
-theme_override_font_sizes/font_size = 21
-text = "Enemigos"
-horizontal_alignment = 1
+texture = ExtResource("13_go_enemy")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="MinibossCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
-custom_minimum_size = Vector2(156, 156)
+[node name="EnemyKillLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/KillsVBox/EnemyKillCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_top = 0.05
+anchor_right = 0.98
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.12, 0.14, 0.18, 1)
+theme_override_fonts/font = ExtResource("11_bubblegum")
+theme_override_font_sizes/font_size = 38
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinCard" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox"]
+custom_minimum_size = Vector2(151, 230)
+layout_mode = 2
+texture = ExtResource("15_go_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/CoinCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.44
+anchor_right = 0.96
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.96, 0.65, 0.14, 1)
+theme_override_fonts/font = ExtResource("11_bubblegum")
+theme_override_font_sizes/font_size = 38
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FichaCard" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox"]
+custom_minimum_size = Vector2(115, 221)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
-
-[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/MinibossCard"]
-layout_mode = 2
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/MinibossCard/VBox"]
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("36_icon_miniboss")
+texture = ExtResource("16_go_ficha")
 expand_mode = 1
 stretch_mode = 5
-size_flags_horizontal = 4
 
-[node name="MinibossLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/MinibossCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.5, 0.54, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 40
+[node name="FichaLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/FichaCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.43
+anchor_right = 0.96
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.49, 0.37, 1, 1)
+theme_override_fonts/font = ExtResource("11_bubblegum")
+theme_override_font_sizes/font_size = 38
 text = "0"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/MinibossCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
-theme_override_font_sizes/font_size = 21
-text = "Minijefes"
-horizontal_alignment = 1
-
-[node name="CoinCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
-custom_minimum_size = Vector2(156, 156)
+[node name="TicketCard" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox"]
+custom_minimum_size = Vector2(114, 221)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
-
-[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/CoinCard"]
-layout_mode = 2
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/CoinCard/VBox"]
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("4_coin")
+texture = ExtResource("17_go_ticket")
 expand_mode = 1
 stretch_mode = 5
-size_flags_horizontal = 4
 
-[node name="CoinLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/CoinCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.36, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 40
+[node name="TicketLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/TicketCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.45
+anchor_right = 0.96
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.18, 0.52, 0.87, 1)
+theme_override_fonts/font = ExtResource("11_bubblegum")
+theme_override_font_sizes/font_size = 38
 text = "0"
 horizontal_alignment = 1
-
-[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/CoinCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
-theme_override_font_sizes/font_size = 21
-text = "Oro"
-horizontal_alignment = 1
-
-[node name="FichaCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
-custom_minimum_size = Vector2(156, 156)
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
-
-[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/FichaCard"]
-layout_mode = 2
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/FichaCard/VBox"]
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("5_ficha")
-expand_mode = 1
-stretch_mode = 5
-size_flags_horizontal = 4
-
-[node name="FichaLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/FichaCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.82, 0.7, 1, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 40
-text = "0"
-horizontal_alignment = 1
-
-[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/FichaCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
-theme_override_font_sizes/font_size = 21
-text = "Fichas"
-horizontal_alignment = 1
-
-[node name="TicketCard" type="PanelContainer" parent="Control/GameOverPanel/VBox/StatsHBox"]
-custom_minimum_size = Vector2(156, 156)
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_card")
-
-[node name="VBox" type="VBoxContainer" parent="Control/GameOverPanel/VBox/StatsHBox/TicketCard"]
-layout_mode = 2
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="Icon" type="TextureRect" parent="Control/GameOverPanel/VBox/StatsHBox/TicketCard/VBox"]
-custom_minimum_size = Vector2(56, 56)
-layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("9_ticket")
-expand_mode = 1
-stretch_mode = 5
-size_flags_horizontal = 4
-
-[node name="TicketLabel" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/TicketCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.55, 0.8, 1, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.07, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 40
-text = "0"
-horizontal_alignment = 1
-
-[node name="Caption" type="Label" parent="Control/GameOverPanel/VBox/StatsHBox/TicketCard/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.8, 0.88, 1)
-theme_override_font_sizes/font_size = 21
-text = "Tickets"
-horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ButtonsHBox" type="HBoxContainer" parent="Control/GameOverPanel/VBox"]
 layout_mode = 2
@@ -2349,7 +2267,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [connection signal="pressed" from="Control/RoulettePanel/VBox/RouletteButtons/TopRow/ShopButton" to="." method="_on_roulette_shop_button_pressed"]
-[connection signal="pressed" from="Control/ShopPanel/VBox/ShopCardsScroll/CenterContainer/ShopContentVBox/RerunContainer/RerunButton" to="." method="_on_shop_rerun_pressed"]
+[connection signal="pressed" from="Control/ShopPanel/VBox/HeaderHBox/RerunButton" to="." method="_on_shop_rerun_pressed"]
 [connection signal="pressed" from="Control/ShopPanel/VBox/HeaderHBox/CloseButton" to="." method="_on_shop_close_pressed"]
 [connection signal="pressed" from="Control/RoulettePanel/VBox/RouletteButtons/TopRow/DoubleRewardButton" to="." method="_on_double_reward_button_pressed"]
 [connection signal="pressed" from="Control/RoulettePanel/VBox/RouletteButtons/CollectRewardButton" to="." method="_on_collect_reward_button_pressed"]

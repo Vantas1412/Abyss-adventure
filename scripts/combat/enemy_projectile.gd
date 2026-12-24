@@ -16,6 +16,7 @@ var source_enemy: Node2D = null
 # Trail / cola aerodinámica de energía (roja por defecto, azul al reflejarse)
 const MAX_TRAIL_POINTS: int = 10
 var _trail: Line2D = null
+var _tail: Sprite2D = null # estela del modo rendimiento
 var _trail_points: Array[Vector2] = []
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -42,6 +43,8 @@ func _ready() -> void:
 
 func _setup_trail() -> void:
 	if GameSettings and GameSettings.is_performance_mode():
+		_tail = LightTail.create(self, Color(1.0, 0.3, 0.22, 0.85))
+		_tail.rotation = direction.angle()
 		return
 	_trail = Line2D.new()
 	_trail.name = "Trail"
@@ -85,6 +88,8 @@ func _physics_process(delta: float) -> void:
 
 func set_target_direction(dir: Vector2) -> void:
 	direction = dir.normalized()
+	if _tail:
+		_tail.rotation = direction.angle()
 	rotation = 0.0
 	if sprite:
 		sprite.rotation = 0.0
@@ -110,6 +115,9 @@ func reflect(new_dir: Vector2) -> void:
 	collision_mask = 3  # Daña a enemigos y choca con entorno
 	if sprite:
 		sprite.texture = TEX_PROJECTILE_BLUE
+	if _tail:
+		_tail.rotation = direction.angle()
+		_tail.modulate = Color(0.35, 0.85, 1.0, 0.85)
 	if _trail and is_instance_valid(_trail):
 		if GameSettings and GameSettings.is_performance_mode():
 			_trail.visible = false

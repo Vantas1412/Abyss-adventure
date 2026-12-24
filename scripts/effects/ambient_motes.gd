@@ -2,9 +2,10 @@ extends CPUParticles2D
 class_name AmbientMotes
 
 ## Motas de luz que flotan por una sala para que el escenario no se vea quieto.
-## Un solo nodo y una sola textura por sala; se apagan en modo rendimiento.
+## Un solo nodo y una sola textura por sala; en modo rendimiento hay menos.
 
 static var _dot: GradientTexture2D = null
+var _full_amount: int = 0
 
 static func create(parent: Node2D, area: Vector2, color: Color, count: int = 26) -> AmbientMotes:
 	var m := AmbientMotes.new()
@@ -35,8 +36,12 @@ func _setup(area: Vector2, tint: Color, count: int) -> void:
 	color_ramp = ramp
 
 func _ready() -> void:
-	visible = not GameSettings.is_performance_mode()
-	GameSettings.performance_mode_changed.connect(func(on: bool): visible = not on)
+	_full_amount = amount
+	_apply_mode(GameSettings.is_performance_mode())
+	GameSettings.performance_mode_changed.connect(_apply_mode)
+
+func _apply_mode(performance: bool) -> void:
+	amount = maxi(6, _full_amount / 3) if performance else _full_amount
 
 static func _get_dot() -> GradientTexture2D:
 	if not _dot:

@@ -1,9 +1,9 @@
 extends EnemyBase
 class_name EscuderoEnemy
 
-## ESCUDERO: su escudo frontal bloquea los disparos del jugador. Gira despacio, así que
-## se le puede rodear, y tras cada embestida baja la guardia un momento.
-## Las explosiones, orbes, auras y proyectiles que rebotan por detrás sí le hacen daño.
+## ESCUDERO: los disparos que dan en su escudo le hacen la mitad de daño y vuelven hacia
+## quien disparó. Gira despacio, así que se le puede rodear, y tras cada embestida baja la
+## guardia un momento. Explosiones, orbes, auras y golpes por detrás le hacen daño completo.
 
 enum State { ADVANCE, PREPARE, BASH, RECOVER }
 
@@ -11,8 +11,9 @@ const VIOLET: Color = Color(0.66, 0.48, 1.0, 1.0)
 const BASH_RANGE: float = 190.0
 const PREPARE_TIME: float = 0.6
 const BASH_TIME: float = 0.42
+const SHIELD_DAMAGE_FACTOR: float = 0.5
 
-@export var turn_speed: float = 1.7 # rad/s con los que el escudo sigue al jugador
+@export var turn_speed: float = 1.25 # rad/s con los que el escudo sigue al jugador
 @export var bash_speed: float = 470.0
 @export var recover_time: float = 1.4
 
@@ -21,6 +22,8 @@ var shield_angle: float = PI * 0.5
 var _state_timer: float = 0.0
 var _bash_cooldown: float = 1.0
 var _bash_hit: bool = false
+var _shield_damage: float = 0.0 # fracción de daño acumulada en el escudo
+var _return_cooldown: float = 0.0
 var _guard: float = 1.0 # 1 = escudo arriba, 0 = guardia baja
 
 @onready var shield: Sprite2D = $Shield
@@ -33,12 +36,12 @@ func _on_ready() -> void:
 
 func _on_difficulty_set() -> void:
 	move_speed = 92.0 if is_normal_mode else 112.0
-	turn_speed = 1.15 if is_normal_mode else 1.7
+	turn_speed = 0.8 if is_normal_mode else 1.2
 	recover_time = 1.9 if is_normal_mode else 1.4
 	bash_speed = 400.0 if is_normal_mode else 470.0
 
 func _on_miniboss_set() -> void:
-	turn_speed += 0.25
+	turn_speed += 0.2
 
 func is_guard_up() -> bool:
 	return state != State.RECOVER
@@ -54,11 +57,11 @@ func take_damage_from(amount: int, from_pos: Vector2) -> void:
 	if _is_dying:
 		return
 	if is_blocking_from(from_pos):
-		_block(from_pos)
+		_block(amount, from_pos)
 	else:
 		take_damage(amount)
 
-func _block(from_pos: Vector2) -> void:
+func _block(amount: int, from_pos: Vector2) -> void:
 	var dir: Vector2 = (from_pos - global_position).normalized()
 	StarBurst.create_burst(get_parent(), global_position + dir * (58.0 if is_miniboss else 42.0), VIOLET, 0.75, 4)
 	if SoundManager:
@@ -67,6 +70,15 @@ func _block(from_pos: Vector2) -> void:
 		shield.modulate = Color(2.4, 2.4, 2.4, shield.modulate.a)
 		create_tween().tween_property(shield, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.16)
 	velocity -= dir * 60.0
+	# Devuelve el disparo, más lento; con ráfagas o cadencia alta solo vuelve una parte
+	if _return_cooldown <= 0.0:
+		_return_cooldown = 0.3 if is_normal_mode else 0.18
+		_fire_at.call_deferred(dir, 215.0 if is_normal_mode else 270.0)
+	_shield_damage += float(amount) * SHIELD_DAMAGE_FACTOR
+	if _shield_damage >= 1.0:
+		var hit: int = int(_shield_damage)
+		_shield_damage -= float(hit)
+		take_damage(hit)
 
 func _physics_process(delta: float) -> void:
 	var player := _get_player()
@@ -78,6 +90,7 @@ func _physics_process(delta: float) -> void:
 	var to_player: Vector2 = player.global_position - global_position
 	var dir: Vector2 = to_player.normalized()
 	_state_timer -= delta
+	_return_cooldown -= delta
 
 	match state:
 		State.ADVANCE:

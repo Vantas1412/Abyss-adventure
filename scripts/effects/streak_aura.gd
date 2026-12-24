@@ -51,7 +51,7 @@ func set_streak(kills: int) -> void:
 		ramp.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
 		ramp.colors = PackedColorArray([Color(_color.lightened(0.5), 0.85), Color(_color, 0.8), Color(_color.darkened(0.4), 0.0)])
 		_flames.color_ramp = ramp
-		_flames.amount = (8 if GameSettings.is_performance_mode() else 16 + 7 * tier)
+		_flames.amount = (12 if GameSettings.is_performance_mode() else 16 + 7 * tier)
 		_flames.scale_amount_min = 0.2 + 0.03 * float(tier)
 		_flames.scale_amount_max = 0.34 + 0.05 * float(tier)
 	if up:

@@ -47,6 +47,7 @@ var current_is_hard_mode: bool = false
 var _pending_shop_mystery_ui: CardUI = null
 var _pending_mini_reward: bool = false
 var _cam_zoom_tween: Tween = null
+var _death_sequence: DeathSequence = null
 
 func _ready() -> void:
 	# Conexión del proveedor de cartas activas para el menú de pausa
@@ -56,6 +57,7 @@ func _ready() -> void:
 	hud.joystick_moved.connect(player.set_joystick_vector)
 	hud.dash_requested.connect(player.try_dash)
 	hud.connect_player_widgets(player)
+	hud.world_root = room_container
 	hud.restart_requested.connect(_on_restart_game)
 	hud.player_revived.connect(_on_player_revived)
 	hud.card_chosen.connect(_on_card_chosen)
@@ -944,87 +946,54 @@ func _on_player_health_changed(current: int, max_val: int) -> void:
 func _on_player_shields_changed(current_shields: int) -> void:
 	hud.update_shields(current_shields)
 
-func _on_player_died(killer: Node2D = null, killer_pos: Vector2 = Vector2.ZERO) -> void:
+func _on_player_died(killer: Node2D = null, _killer_pos: Vector2 = Vector2.ZERO) -> void:
 	_pending_mini_reward = false
-	if hud and hud.has_method("hide_top_mini_reward"):
-		hud.hide_top_mini_reward()
-	if hud and hud.has_method("hide_time_vignette"):
-		hud.hide_time_vignette()
-		
-	# 1. Ralentizar el juego en cámara lenta
-	Engine.time_scale = 0.2
-	
-	# 2. La cámara enfoca al enemigo que te mató partiendo exactamente desde el jugador
-	var camera: Camera2D = player.get_node_or_null("Camera2D")
-	if camera:
-		var start_cam_pos: Vector2 = player.global_position
-		camera.top_level = true
-		camera.global_position = start_cam_pos
-		camera.position_smoothing_enabled = false
-		camera.reset_smoothing()
-		
-		var target_pos: Vector2 = Vector2.ZERO
-		if is_instance_valid(killer):
-			target_pos = killer.global_position
-		elif killer_pos != Vector2.ZERO:
-			target_pos = killer_pos
-		else:
-			target_pos = player.global_position
-			
-		var cam_tween := create_tween()
-		cam_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-		cam_tween.set_speed_scale(1.0 / Engine.time_scale)
-		cam_tween.parallel().tween_property(camera, "global_position", target_pos, 0.75).from(start_cam_pos).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		cam_tween.parallel().tween_property(camera, "zoom", Vector2(1.65, 1.65), 0.75).from(camera.zoom).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		
-		# Destello amenazante sobre el enemigo que mató al jugador
-		if is_instance_valid(killer) and "sprite" in killer and is_instance_valid(killer.sprite):
-			var killer_sprite: CanvasItem = killer.sprite
-			var flash_tween := create_tween()
-			flash_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-			flash_tween.set_speed_scale(1.0 / Engine.time_scale)
-			var orig_mod = killer_sprite.modulate
-			flash_tween.tween_property(killer_sprite, "modulate", Color(2.5, 0.5, 0.5, 1.0), 0.2)
-			flash_tween.tween_property(killer_sprite, "modulate", orig_mod, 0.3)
-			
-	# 3. Esperar en cámara lenta (~1.2s de tiempo real) y mostrar la pantalla de muerte a velocidad normal
-	var death_timer := get_tree().create_timer(1.2, true, false, true)
-	death_timer.timeout.connect(func():
-		if not player.is_dead:
-			return
-		# Restaurar escala de tiempo a 1.0 para que la pantalla de muerte opere a velocidad normal
-		Engine.time_scale = 1.0
-		get_tree().paused = true
-		
-		# 1. Al morir se conserva una fracción del oro: 35% en Modo Difícil, 20% en Modo Normal
-		var gold_in_possession: int = player.gold if is_instance_valid(player) else _gold_before_run
-		var retain_rate: float = 0.35 if current_is_hard_mode else 0.20
-		var gold_retained: int = int(round(float(gold_in_possession) * retain_rate))
-		var gold_lost: int = max(0, gold_in_possession - gold_retained)
-		
-		# 2. Recompensa de oro basada en enemigos eliminados en esta run (reducida)
-		# En Modo Difícil: 2 oro por cada baja
-		# En Modo Normal: 1 oro por cada baja
-		var kills_reward: int = 0
-		if current_is_hard_mode:
-			kills_reward = _enemies_killed_this_run * 2
-			# En Modo Difícil: bono de fichas por supervivencia/bajas (1 ficha cada 6 bajas conseguidas)
-			var bonus_chips = int(_enemies_killed_this_run / 6)
-			if bonus_chips > 0 and is_instance_valid(player):
-				player.add_chips(bonus_chips)
-		else:
-			kills_reward = _enemies_killed_this_run * 1
-			
-		_gold_for_next_run = gold_retained + kills_reward
-		
-		var mb_killed: int = CombatRoom.total_bosses_killed_run
-		var current_chips: int = player.chips if is_instance_valid(player) else (save_manager.get_saved_chips() if save_manager else 0)
-		var current_tickets: int = player.tickets if is_instance_valid(player) else (save_manager.get_saved_tickets() if save_manager else 0)
+	hud.hide_top_mini_reward()
+	hud.hide_time_vignette()
+	hud.begin_death_cinematic()
+	_clear_death_sequence()
+	_death_sequence = DeathSequence.play(self, player, killer)
+	_death_sequence.finished.connect(_show_game_over)
 
-		hud.show_game_over(current_room_index, not _has_revived_this_run, _enemies_killed_this_run, kills_reward, current_is_hard_mode, gold_lost, _gold_for_next_run, mb_killed, current_chips, current_tickets)
-	)
+func _clear_death_sequence() -> void:
+	if is_instance_valid(_death_sequence):
+		_death_sequence.clear()
+	_death_sequence = null
+
+func _show_game_over() -> void:
+	if not player.is_dead:
+		return
+	get_tree().paused = true
+
+	# 1. Al morir se conserva una fracción del oro: 35% en Modo Difícil, 20% en Modo Normal
+	var gold_in_possession: int = player.gold if is_instance_valid(player) else _gold_before_run
+	var retain_rate: float = 0.35 if current_is_hard_mode else 0.20
+	var gold_retained: int = int(round(float(gold_in_possession) * retain_rate))
+	var gold_lost: int = max(0, gold_in_possession - gold_retained)
+	
+	# 2. Recompensa de oro basada en enemigos eliminados en esta run (reducida)
+	# En Modo Difícil: 2 oro por cada baja
+	# En Modo Normal: 1 oro por cada baja
+	var kills_reward: int = 0
+	if current_is_hard_mode:
+		kills_reward = _enemies_killed_this_run * 2
+		# En Modo Difícil: bono de fichas por supervivencia/bajas (1 ficha cada 6 bajas conseguidas)
+		var bonus_chips = int(_enemies_killed_this_run / 6)
+		if bonus_chips > 0 and is_instance_valid(player):
+			player.add_chips(bonus_chips)
+	else:
+		kills_reward = _enemies_killed_this_run * 1
+		
+	_gold_for_next_run = gold_retained + kills_reward
+	
+	var mb_killed: int = CombatRoom.total_bosses_killed_run
+	var current_chips: int = player.chips if is_instance_valid(player) else (save_manager.get_saved_chips() if save_manager else 0)
+	var current_tickets: int = player.tickets if is_instance_valid(player) else (save_manager.get_saved_tickets() if save_manager else 0)
+
+	hud.show_game_over(current_room_index, not _has_revived_this_run, _enemies_killed_this_run, kills_reward, current_is_hard_mode, gold_lost, _gold_for_next_run, mb_killed, current_chips, current_tickets)
 
 func _on_player_revived() -> void:
+	_clear_death_sequence()
 	_has_revived_this_run = true
 	Engine.time_scale = 1.0
 	
@@ -1049,6 +1018,7 @@ func _on_player_revived() -> void:
 	get_tree().paused = false
 
 func _on_restart_game() -> void:
+	_clear_death_sequence()
 	Engine.time_scale = 1.0
 	get_tree().paused = false
 	_pending_mini_reward = false

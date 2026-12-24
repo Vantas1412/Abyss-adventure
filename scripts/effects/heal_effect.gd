@@ -18,7 +18,7 @@ static func create(target: Node2D, radius: float = 34.0, color: Color = MINT) ->
 	fx._radius = radius
 	fx._color = color
 	fx.z_index = 1
-	for i in range(2 if GameSettings.is_performance_mode() else 5):
+	for i in range(3 if GameSettings.is_performance_mode() else 5):
 		fx._crosses.append(Vector3(randf_range(-0.8, 0.8) * radius, randf() * 0.3, randf_range(4.0, 7.0)))
 	target.add_child(fx)
 

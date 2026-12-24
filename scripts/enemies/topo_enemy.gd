@@ -146,10 +146,12 @@ func _emerge(player: Node2D) -> void:
 	_contact_damage_cooldown = 0.7
 	if global_position.distance_to(player.global_position) <= get_emerge_radius() and player.has_method("take_damage"):
 		player.take_damage(1, self)
+	# Al salir lanza piedras en todas direcciones: 4 en cruz el normal, más el minijefe
+	var count: int = 4
 	if is_miniboss:
-		var count: int = 5 if is_normal_mode else 8
-		for i in range(count):
-			_fire_at(Vector2.from_angle(TAU * float(i) / float(count)), 180.0 if is_normal_mode else 230.0)
+		count = 6 if is_normal_mode else 8
+	for i in range(count):
+		_fire_at(Vector2.from_angle(TAU * float(i) / float(count)), 180.0 if is_normal_mode else 230.0)
 
 func _dirt_burst(p_scale: float) -> void:
 	SmokeBurst.create_burst(get_parent(), global_position + Vector2(0, 14), Color(DIRT.lightened(0.25), 0.9), p_scale, 7)
@@ -159,7 +161,7 @@ func _add_trail(delta: float) -> void:
 	if _trail_step < 20.0:
 		return
 	_trail_step = 0.0
-	if _trail.size() > (8 if GameSettings.is_performance_mode() else 22):
+	if _trail.size() > (14 if GameSettings.is_performance_mode() else 22):
 		_trail.pop_front()
 	_trail.append({"pos": global_position + Vector2(randf_range(-6, 6), 18.0 + randf_range(-4, 4)), "life": 1.5, "r": randf_range(8.0, 13.0) * (1.4 if is_miniboss else 1.0)})
 

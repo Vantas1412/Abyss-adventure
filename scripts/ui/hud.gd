@@ -360,6 +360,8 @@ var streak_display: StreakDisplay = null
 var boss_bar: BossBar = null
 var combo_popup: ComboPopup = null
 var _combo_list: Label = null
+var world_root: Node2D = null # sala actual; la asigna level_01.gd
+var _cinematic_hidden: Array[CanvasItem] = [] # lo que se oculta al morir, para devolverlo después
 
 func _ready() -> void:
 	_motion = UIMotion.new()
@@ -463,14 +465,9 @@ func _setup_ui_motion() -> void:
 	# Contadores: las monedas y fichas giran de vez en cuando, desfasadas
 	var i: int = 0
 	for icon_path in ["GoldIndicator/HBox/CoinIcon", "ChipIndicator/HBox/ChipIcon", "TicketIndicator/HBox/TicketIcon", "BlackChipIndicator/HBox/IconAnchor/BlackChipIcon",
-			"ShopPanel/VBox/HeaderHBox/GoldContainer/CoinIcon", "BazaarPanel/VBox/HeaderHBox/ChipsContainer/FichaIcon", "BazaarPanel/VBox/HeaderHBox/BlackChipsContainer/BlackFichaIcon",
-			"GameOverPanel/VBox/StatsHBox/CoinCard/VBox/Icon", "GameOverPanel/VBox/StatsHBox/FichaCard/VBox/Icon"]:
+			"ShopPanel/VBox/HeaderHBox/GoldContainer/CoinIcon", "BazaarPanel/VBox/HeaderHBox/ChipsContainer/FichaIcon", "BazaarPanel/VBox/HeaderHBox/BlackChipsContainer/BlackFichaIcon"]:
 		_motion.loop($Control.get_node(icon_path), UIMotion.Loop.FLIP, 1.0, float(i) * 1.1)
 		i += 1
-	_motion.loop($Control/GameOverPanel/VBox/StatsHBox/EnemyCard/VBox/Icon, UIMotion.Loop.BOB, 0.6)
-	_motion.loop($Control/GameOverPanel/VBox/StatsHBox/MinibossCard/VBox/Icon, UIMotion.Loop.BOB, 0.6, 1.2)
-	_motion.loop($Control/GameOverPanel/VBox/StatsHBox/TicketCard/VBox/Icon, UIMotion.Loop.BOB, 0.6, 2.4)
-	_motion.loop($Control/GameOverPanel/VBox/HeartIcon, UIMotion.Loop.BEAT, 0.9)
 	_motion.loop($Control/GameOverPanel/VBox/TitleLabel, UIMotion.Loop.BOB, 0.5, 0.8)
 
 	i = 0
@@ -556,7 +553,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif is_bazaar_open():
 			close_bazaar()
 			get_viewport().set_input_as_handled()
-		elif not is_shop_open() and not is_bazaar_open() and not is_game_over() and not is_card_selection_open() and not (credits_modal and credits_modal.visible):
+		elif _cinematic_hidden.is_empty() and not is_shop_open() and not is_bazaar_open() and not is_game_over() and not is_card_selection_open() and not (credits_modal and credits_modal.visible):
 			open_pause_menu()
 			get_viewport().set_input_as_handled()
 	elif is_pause_open() and event is InputEventKey and event.pressed and not event.echo:
@@ -2207,7 +2204,6 @@ func _animate_game_over_entrance() -> void:
 	if _game_over_tween and _game_over_tween.is_valid():
 		_game_over_tween.kill()
 
-	var heart: Control = game_over_panel.find_child("HeartIcon", true, false)
 	var title: Label = _game_over_label("TitleLabel")
 	var room: Label = _game_over_label("RoomLabel")
 	var cards: Array[Node] = game_over_panel.find_child("StatsHBox", true, false).get_children()
@@ -2215,7 +2211,7 @@ func _animate_game_over_entrance() -> void:
 
 	# Estado inicial: todo oculto y pequeño (el panel ya tiene su tamaño final)
 	game_over_panel.modulate.a = 0.0
-	var items: Array[Control] = [heart, title, room, restart_btn, revive_btn]
+	var items: Array[Control] = [title, room, restart_btn, revive_btn]
 	for c in cards:
 		items.append(c as Control)
 	for it in items:
@@ -2230,16 +2226,13 @@ func _animate_game_over_entrance() -> void:
 	_game_over_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_game_over_tween.tween_property(game_over_panel, "modulate:a", 1.0, 0.25)
 
-	# 1. El corazón cae, golpea y tiembla; luego entra el título
-	_pop_in(heart, 0.10, 1.7, 0.30)
-	for i in range(4):
-		_game_over_tween.tween_property(heart, "rotation", deg_to_rad([7.0, -6.0, 3.0, 0.0][i]), 0.06).set_delay(0.40 + i * 0.06)
-	_pop_in(title, 0.30, 1.5, 0.28)
-	_pop_in(room, 0.45, 0.8, 0.22)
+	# 1. Título y nivel
+	_pop_in(title, 0.10, 1.6, 0.30)
+	_pop_in(room, 0.28, 0.8, 0.22)
 
-	# 2. Tarjetas escalonadas con conteo de números
+	# 2. Casillas escalonadas con conteo de números
 	for i in range(cards.size()):
-		var at: float = 0.55 + float(i) * 0.08
+		var at: float = 0.40 + float(i) * 0.08
 		_pop_in(cards[i] as Control, at, 0.6, 0.26)
 		_game_over_tween.tween_callback(func(): if SoundManager: SoundManager.play_card()).set_delay(at)
 		for lbl_name in stats:
@@ -2248,11 +2241,11 @@ func _animate_game_over_entrance() -> void:
 				_game_over_tween.tween_method(func(v: float): lbl.text = str(int(round(v))), 0.0, float(stats[lbl_name]), 0.45)\
 					.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).set_delay(at + 0.08)
 	if int(stats["CoinLabel"]) > 0:
-		_game_over_tween.tween_callback(func(): if SoundManager: SoundManager.play_coin()).set_delay(1.15)
+		_game_over_tween.tween_callback(func(): if SoundManager: SoundManager.play_coin()).set_delay(0.95)
 
 	# 3. Botones
-	_pop_in(restart_btn, 0.95, 0.7, 0.26)
-	_pop_in(revive_btn, 1.02, 0.7, 0.26)
+	_pop_in(restart_btn, 0.75, 0.7, 0.26)
+	_pop_in(revive_btn, 0.82, 0.7, 0.26)
 
 	_game_over_tween.chain().tween_callback(func():
 		_refresh_game_over_text()
@@ -2299,7 +2292,23 @@ func _stop_game_over_idle_fx() -> void:
 		if is_instance_valid(r_btn):
 			r_btn.scale = Vector2.ONE
 
+## Oculta los controles y las barras mientras dura la animación de muerte y el menú final
+func begin_death_cinematic() -> void:
+	hide_hazard_warning()
+	_cinematic_hidden.clear()
+	for n in [top_bar, pause_button, gold_indicator, chip_indicator, ticket_indicator, virtual_joystick, dash_button, streak_display, boss_bar, banner_label, $Control/AudioControls]:
+		if n and n.visible:
+			n.visible = false
+			_cinematic_hidden.append(n)
+	combo_popup.visible = false
+
+func _end_death_cinematic() -> void:
+	for n in _cinematic_hidden:
+		n.visible = true
+	_cinematic_hidden.clear()
+
 func hide_game_over() -> void:
+	_end_death_cinematic()
 	if _game_over_tween and _game_over_tween.is_valid():
 		_game_over_tween.kill()
 		_game_over_tween = null
@@ -2899,7 +2908,18 @@ func set_shop_affordable_glow(can_afford: bool) -> void:
 		shop_menu_btn.remove_theme_stylebox_override("hover")
 		shop_menu_btn.remove_theme_stylebox_override("pressed")
 
+## Un menú casi opaco (tienda, bazar, pausa o elección de cartas) tapa toda la sala
+func is_world_covered() -> bool:
+	for p in [shop_panel, bazaar_panel, card_selection_panel, pause_panel]:
+		if p and p.visible and p.modulate.a > 0.98:
+			return true
+	return false
+
 func _process(_delta: float) -> void:
+	if world_root:
+		# Modo rendimiento: no se dibuja la sala que queda detrás del menú
+		world_root.visible = not (GameSettings.is_performance_mode() and is_world_covered())
+
 	if game_over_panel and game_over_panel.visible and revive_offer_container and revive_offer_container.visible and beggar_avatar:
 		var t_beggar = Time.get_ticks_msec() / 1000.0
 		beggar_avatar.scale = Vector2.ONE * (1.0 + sin(t_beggar * 2.5) * 0.04)

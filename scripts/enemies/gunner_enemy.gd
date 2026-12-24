@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name GunnerEnemy
 
+const PUSH_BRAKE: float = 420.0 # frenado cuando algo lo empuja (px/s²)
+
 signal died(enemy: Node2D)
 
 @export var max_health: int = 2
@@ -103,8 +105,10 @@ func _get_player() -> Node2D:
 
 func _physics_process(delta: float) -> void:
 	# El artillero es estático mientras apunta y dispara (hitbox fija)
+	# Si algo lo empuja (turbo pad, revivir del jugador), frena en vez de deslizarse para siempre
 	if velocity != Vector2.ZERO:
 		move_and_slide()
+		velocity = velocity.move_toward(Vector2.ZERO, PUSH_BRAKE * delta)
 	
 	if _is_teleporting:
 		return

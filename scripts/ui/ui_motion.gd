@@ -115,7 +115,7 @@ static func punch(node: Control, strength: float = 1.25, duration: float = 0.28)
 	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tw.tween_property(node, "offset_transform_scale", Vector2.ONE, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-## Destellos flotando detrás del contenido de un panel a pantalla completa. Se ocultan en modo rendimiento.
+## Destellos flotando detrás del contenido de un panel a pantalla completa. En modo rendimiento hay menos.
 static func ambience(panel: Control, color: Color, amount: int = 22, rise: float = 16.0) -> CPUParticles2D:
 	if not panel or panel.has_node("Ambience"):
 		return null
@@ -147,6 +147,7 @@ static func ambience(panel: Control, color: Color, amount: int = 22, rise: float
 	fit.call()
 	panel.resized.connect(fit)
 	if GameSettings:
-		p.visible = not GameSettings.is_performance_mode()
-		GameSettings.performance_mode_changed.connect(func(on: bool): if is_instance_valid(p): p.visible = not on)
+		var few: int = maxi(6, amount / 3)
+		p.amount = few if GameSettings.is_performance_mode() else amount
+		GameSettings.performance_mode_changed.connect(func(on: bool): if is_instance_valid(p): p.amount = few if on else amount)
 	return p

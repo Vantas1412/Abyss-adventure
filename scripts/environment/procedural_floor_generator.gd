@@ -18,26 +18,6 @@ const GRASS_THEMES: Array[Color] = [
 	COLOR_GRASS_CHERRY,
 ]
 
-# Sprites de tiles de pasto y roca para modo rendimiento (escalados a 100x100px en pantalla)
-const PERF_TILE_SIZE: float = 100.0
-const TEX_PERF_GRASS_1: Texture2D = preload("res://sprites/environment/grass/grass.jpg")
-const TEX_PERF_GRASS_2: Texture2D = preload("res://sprites/environment/grass/grass2.jpg")
-const TEX_PERF_ROCK_1: Texture2D = preload("res://sprites/environment/grass/rock1.jpg")
-const TEX_PERF_ROCK_2: Texture2D = preload("res://sprites/environment/grass/rock2.jpg")
-const TEX_PERF_ROCK_3: Texture2D = preload("res://sprites/environment/grass/rock3.jpg")
-
-const PERF_GRASS_TEXTURES: Array[Texture2D] = [TEX_PERF_GRASS_1, TEX_PERF_GRASS_2]
-const PERF_ROCK_TEXTURES: Array[Texture2D] = [TEX_PERF_ROCK_1, TEX_PERF_ROCK_2, TEX_PERF_ROCK_3]
-
-# Tiles de pasto filtrados para alfombras en modo rendimiento (tono elegante, desaturado y oscurecido)
-const TEX_PERF_RED_GRASS_1: Texture2D = preload("res://sprites/environment/grass/grass_red.png")
-const TEX_PERF_RED_GRASS_2: Texture2D = preload("res://sprites/environment/grass/grass2_red.png")
-const PERF_RED_GRASS_TEXTURES: Array[Texture2D] = [TEX_PERF_RED_GRASS_1, TEX_PERF_RED_GRASS_2]
-
-const TEX_PERF_BLUE_GRASS_1: Texture2D = preload("res://sprites/environment/grass/grass_blue.png")
-const TEX_PERF_BLUE_GRASS_2: Texture2D = preload("res://sprites/environment/grass/grass2_blue.png")
-const PERF_BLUE_GRASS_TEXTURES: Array[Texture2D] = [TEX_PERF_BLUE_GRASS_1, TEX_PERF_BLUE_GRASS_2]
-
 ## Acumula polígonos de color y los dibuja como una sola lista de triángulos.
 ## El orden en que se agregan es el orden en que se pintan.
 class FloorMesh:
@@ -300,106 +280,10 @@ static func _generate_smooth_ao_polys(grid_map: Dictionary, polygon: PackedVecto
 						
 	return ao_polys
 
-static func _generate_perf_floor_data(polygon: PackedVector2Array, bounds: Rect2, seed_val: int) -> Dictionary:
-	var noise := FastNoiseLite.new()
-	noise.seed = seed_val
-	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
-	noise.frequency = 0.003
-	
-	var min_x: float = floor(bounds.position.x / PERF_TILE_SIZE) * PERF_TILE_SIZE
-	var max_x: float = ceil(bounds.end.x / PERF_TILE_SIZE) * PERF_TILE_SIZE
-	var min_y: float = floor(bounds.position.y / PERF_TILE_SIZE) * PERF_TILE_SIZE
-	var max_y: float = ceil(bounds.end.y / PERF_TILE_SIZE) * PERF_TILE_SIZE
-	
-	var cols: int = int(round((max_x - min_x) / PERF_TILE_SIZE))
-	var rows: int = int(round((max_y - min_y) / PERF_TILE_SIZE))
-	
-	var tiles_by_texture: Dictionary = {
-		TEX_PERF_GRASS_1: [],
-		TEX_PERF_GRASS_2: [],
-		TEX_PERF_ROCK_1: [],
-		TEX_PERF_ROCK_2: [],
-		TEX_PERF_ROCK_3: []
-	}
-	var border_tiles: Array[Dictionary] = []
-	
-	for gx in range(cols):
-		for gy in range(rows):
-			var rx: float = min_x + float(gx) * PERF_TILE_SIZE
-			var ry: float = min_y + float(gy) * PERF_TILE_SIZE
-			var rect := Rect2(rx, ry, PERF_TILE_SIZE, PERF_TILE_SIZE)
-			var center: Vector2 = rect.get_center()
-			
-			var c0 := rect.position
-			var c1 := Vector2(rect.end.x, rect.position.y)
-			var c2 := rect.end
-			var c3 := Vector2(rect.position.x, rect.end.y)
-			
-			var in0 := true
-			var in1 := true
-			var in2 := true
-			var in3 := true
-			
-			if not polygon.is_empty():
-				in0 = Geometry2D.is_point_in_polygon(c0, polygon)
-				in1 = Geometry2D.is_point_in_polygon(c1, polygon)
-				in2 = Geometry2D.is_point_in_polygon(c2, polygon)
-				in3 = Geometry2D.is_point_in_polygon(c3, polygon)
-				
-				# Si ninguno de los 4 vértices ni el centro está dentro, descartar
-				if not in0 and not in1 and not in2 and not in3 and not Geometry2D.is_point_in_polygon(center, polygon):
-					continue
-					
-			# Ruido para agrupar baldosas en manchas orgánicas de pasto y roca
-			var n: float = noise.get_noise_2d(center.x, center.y)
-			var is_grass: bool = (n > -0.05) # ~60% pasto, ~40% roca
-			
-			var tile_hash: int = ((gx * 374761393) ^ (gy * 668265263) ^ (seed_val * 104729)) & 0x7FFFFFFF
-			var chosen_tex: Texture2D
-			if is_grass:
-				var g_idx: int = (tile_hash >> 3) % PERF_GRASS_TEXTURES.size()
-				chosen_tex = PERF_GRASS_TEXTURES[g_idx]
-			else:
-				var r_idx: int = (tile_hash >> 3) % PERF_ROCK_TEXTURES.size()
-				chosen_tex = PERF_ROCK_TEXTURES[r_idx]
-				
-			if in0 and in1 and in2 and in3:
-				# Totalmente dentro de la sala: dibujar como rectángulo completo sin recortar
-				tiles_by_texture[chosen_tex].append(rect)
-			else:
-				# Baldosa en el borde de las paredes: recortar con el polígono para que no sobresalga de la pared
-				var tile_poly := PackedVector2Array([c0, c1, c2, c3])
-				var cuts: Array[PackedVector2Array] = Geometry2D.intersect_polygons(tile_poly, polygon)
-				for cut in cuts:
-					if cut.size() >= 3:
-						var uvs := PackedVector2Array()
-						for pt in cut:
-							uvs.append((pt - rect.position) / rect.size)
-						border_tiles.append({
-							"poly": cut,
-							"uvs": uvs,
-							"texture": chosen_tex
-						})
-						
-	return {
-		"is_perf_mode": true,
-		"tiles_by_texture": tiles_by_texture,
-		"border_tiles": border_tiles,
-		"tiles": [],
-		"bottom_outlines": [],
-		"rocks": [],
-		"seams": [],
-		"ao_polys": []
-	}
-
 static func generate_floor_data(polygon: PackedVector2Array, bounds: Rect2, seed_val: int = 1337, p_grass_color: Color = Color(0, 0, 0, 0), level_num: int = 1, tuft_spawn_chance: float = 0.0) -> Dictionary:
 	var active_grass_col: Color = p_grass_color
 	if active_grass_col == Color(0, 0, 0, 0) or active_grass_col == Color() or active_grass_col.a <= 0.0:
 		active_grass_col = get_grass_color_for_level(level_num)
-		
-	# Modo Rendimiento: construcción exclusiva de tiles de 100x100px (grass y rock) en forma de manchas
-	if GameSettings and GameSettings.is_performance_mode():
-		return _generate_perf_floor_data(polygon, bounds, seed_val)
 		
 	var noise := FastNoiseLite.new()
 	noise.seed = seed_val
@@ -755,94 +639,10 @@ static func _is_rest_room_carpet_tile(pt: Vector2) -> bool:
 	return false
 
 static func generate_lobby_floor_data(bounds: Rect2, seed_val: int = 1337) -> Dictionary:
-	if GameSettings and GameSettings.is_performance_mode():
-		return _generate_perf_carpet_room_floor_data(bounds, seed_val, false)
 	return _generate_carpet_room_floor_data(bounds, seed_val, COLOR_CARPET_BASE, false)
 
 static func generate_rest_room_floor_data(bounds: Rect2, seed_val: int = 1337) -> Dictionary:
-	if GameSettings and GameSettings.is_performance_mode():
-		return _generate_perf_carpet_room_floor_data(bounds, seed_val, true)
 	return _generate_carpet_room_floor_data(bounds, seed_val, COLOR_CARPET_BLUE, true)
-
-static func _generate_perf_carpet_room_floor_data(bounds: Rect2, seed_val: int = 1337, is_rest_room: bool = false) -> Dictionary:
-	var center_pos: Vector2 = bounds.get_center()
-	var num_cols: int = int(ceil(bounds.size.x / PERF_TILE_SIZE))
-	if num_cols % 2 == 0:
-		num_cols += 1
-	var num_rows: int = int(ceil(bounds.size.y / PERF_TILE_SIZE))
-	if num_rows % 2 == 0:
-		num_rows += 1
-		
-	var start_x: float = center_pos.x - (float(num_cols) * 0.5) * PERF_TILE_SIZE
-	var start_y: float = center_pos.y - (float(num_rows) * 0.5) * PERF_TILE_SIZE
-	
-	var perf_rock_tiles: Array[Dictionary] = []
-	var perf_carpet_tiles: Array[Dictionary] = []
-	
-	for gx in range(num_cols):
-		for gy in range(num_rows):
-			var rx: float = start_x + float(gx) * PERF_TILE_SIZE
-			var ry: float = start_y + float(gy) * PERF_TILE_SIZE
-			var rect := Rect2(rx, ry, PERF_TILE_SIZE, PERF_TILE_SIZE)
-			
-			var clipped_rect := rect.intersection(bounds)
-			if clipped_rect.size.x <= 0.0 or clipped_rect.size.y <= 0.0:
-				continue
-				
-			var is_carpet: bool = false
-			var test_points := [
-				rect.get_center(),
-				Vector2(rect.position.x + 25.0, rect.position.y + 25.0),
-				Vector2(rect.end.x - 25.0, rect.position.y + 25.0),
-				Vector2(rect.end.x - 25.0, rect.end.y - 25.0),
-				Vector2(rect.position.x + 25.0, rect.end.y - 25.0),
-				Vector2(rect.get_center().x, rect.position.y + 25.0),
-				Vector2(rect.get_center().x, rect.end.y - 25.0),
-				Vector2(rect.position.x + 25.0, rect.get_center().y),
-				Vector2(rect.end.x - 25.0, rect.get_center().y),
-			]
-			for pt in test_points:
-				if is_rest_room:
-					if _is_rest_room_carpet_tile(pt):
-						is_carpet = true
-						break
-				else:
-					if _is_lobby_carpet_tile(pt):
-						is_carpet = true
-						break
-						
-			var tile_hash: int = ((gx * 374761393) ^ (gy * 668265263) ^ (seed_val * 104729)) & 0x7FFFFFFF
-			if is_carpet:
-				var carpet_pool := PERF_BLUE_GRASS_TEXTURES if is_rest_room else PERF_RED_GRASS_TEXTURES
-				var g_idx: int = (tile_hash >> 3) % carpet_pool.size()
-				var chosen_tex: Texture2D = carpet_pool[g_idx]
-				perf_carpet_tiles.append({
-					"rect": clipped_rect,
-					"texture": chosen_tex,
-					"tint": Color.WHITE
-				})
-			else:
-				var r_idx: int = (tile_hash >> 3) % PERF_ROCK_TEXTURES.size()
-				var chosen_tex: Texture2D = PERF_ROCK_TEXTURES[r_idx]
-				perf_rock_tiles.append({
-					"rect": clipped_rect,
-					"texture": chosen_tex,
-					"tint": Color.WHITE
-				})
-				
-	return {
-		"is_perf_mode": true,
-		"is_carpet_room": true,
-		"perf_rock_tiles": perf_rock_tiles,
-		"perf_carpet_tiles": perf_carpet_tiles,
-		"tiles_by_texture": {},
-		"border_tiles": [],
-		"tiles": [],
-		"bottom_outlines": [],
-		"rocks": [],
-		"seams": [],
-		"ao_polys": []
-	}
 
 static func _generate_carpet_room_floor_data(bounds: Rect2, seed_val: int = 1337, carpet_color: Color = COLOR_CARPET_BASE, is_rest_room: bool = false) -> Dictionary:
 	var min_x: float = bounds.position.x
@@ -1080,31 +880,6 @@ static func draw_floor_tiles(canvas: CanvasItem, data: Dictionary) -> void:
 	if data.is_empty():
 		return
 		
-	# 1. Modo rendimiento
-	if bool(data.get("is_perf_mode", false)):
-		# Si es lobby o sala de descanso (tiles de roca sin filtro + tiles de pasto con filtro rojo para adornar)
-		if data.has("perf_carpet_tiles"):
-			var rocks: Array = data.get("perf_rock_tiles", [])
-			for r in rocks:
-				canvas.draw_texture_rect(r["texture"], r["rect"], false, Color.WHITE)
-				
-			var carpet: Array = data.get("perf_carpet_tiles", [])
-			for c in carpet:
-				canvas.draw_texture_rect(c["texture"], c["rect"], false, Color.WHITE)
-			return
-
-		# En combate / mazmorra normal: tiles de pasto y roca por textura
-		var tiles_by_tex: Dictionary = data.get("tiles_by_texture", {})
-		for tex in tiles_by_tex.keys():
-			var rect_list: Array = tiles_by_tex[tex]
-			for r in rect_list:
-				canvas.draw_texture_rect(tex, r, false)
-				
-		var border_tiles: Array = data.get("border_tiles", [])
-		for b in border_tiles:
-			canvas.draw_colored_polygon(b["poly"], Color.WHITE, b["uvs"], b["texture"])
-		return
-		
 	# Todo el suelo se junta en una sola malla con color por vértice: 1 llamada de dibujo
 	# en vez de una por baldosa/piedra (el lobby pasaba de 1200 por frame en GPU).
 	var mesh := FloorMesh.new()
@@ -1158,7 +933,7 @@ static func draw_floor_tiles(canvas: CanvasItem, data: Dictionary) -> void:
 	mesh.draw(canvas)
 
 static func draw_ao_overlay(canvas: CanvasItem, data: Dictionary) -> void:
-	if data.is_empty() or (GameSettings and GameSettings.is_performance_mode()):
+	if data.is_empty():
 		return
 		
 	# 4. Dibujar degradado suave de Oclusión Ambiental perimetral

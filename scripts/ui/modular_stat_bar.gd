@@ -112,12 +112,12 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _spawn_shards(from_cell: int, to_cell: int) -> void:
-	if GameSettings.is_performance_mode() or _cell_count() > MAX_SEPARATE_CELLS:
+	if _cell_count() > MAX_SEPARATE_CELLS:
 		return
 	var step: float = _cell_width(_cell_count()) - CELL_OVERLAP
 	var color: Color = Color("37b1ff") if bar_type == BarType.SHIELD else Color("ff4a55")
 	for cell in range(from_cell, mini(to_cell, from_cell + 4)):
-		for i in range(6):
+		for i in range(3 if GameSettings.is_performance_mode() else 6):
 			_shards.append({
 				"pos": Vector2(CELLS_X + (float(cell) + randf_range(0.15, 0.95)) * step, ICON_SIZE.y * 0.5 + randf_range(-9.0, 9.0)),
 				"vel": Vector2(randf_range(-90.0, 130.0), randf_range(-210.0, -60.0)),
